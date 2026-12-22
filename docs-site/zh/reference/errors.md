@@ -2,10 +2,10 @@
 
 ## Nene2ClientError
 
-`status`（HTTP；**`0`** = 网络/中止/超时）、`url`、`problem`、`rateLimit`（`Retry-After`、`X-RateLimit-*`）。
+`status`（HTTP 状态码；**`0`** 表示网络错误、请求中止或超时）、`url`、`problem`、`rateLimit`（`Retry-After`、`X-RateLimit-*`）。
 
-请用 `isNene2ClientError` 处理 **所有** 客户端失败（含 DNS/连接错误）。
+请使用类型守卫 `isNene2ClientError` 判断**所有**客户端错误（包括 DNS 错误和连接错误）。
 
 ## 辅助函数
 
-`validationErrorsFromClientError`、`validationErrorsByField`、独立 Problem Details 解析器。
+`validationErrorsFromClientError`、`validationErrorsByField`，以及无需客户端即可使用的 Problem Details 解析函数。
