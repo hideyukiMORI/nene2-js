@@ -1,6 +1,6 @@
 # nene2-python zuerst installieren
 
-Python-Parity-Server auf Port **8000** (OpenAPI wie NENE2 PHP).
+Python-Paritätsserver auf Port **8000** (OpenAPI wie NENE2 PHP).
 
 ```bash
 git clone https://github.com/hideyukiMORI/nene2-python.git
@@ -23,4 +23,4 @@ await client.health({ strictService: true });
 await client.listNotes({ limit: 5 });
 ```
 
-Pfade unter `/examples/*` (OpenAPI). Multi-Backend: [Live smoke](live-smoke) mit `NENE2_JS_PYTHON_BASE_URL`.
+Verwenden Sie die Pfade unter `/examples/*` (OpenAPI-Parität mit NENE2 PHP). Zu `NENE2_JS_PYTHON_BASE_URL` siehe [Live smoke](live-smoke).

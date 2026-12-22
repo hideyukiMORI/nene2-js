@@ -1,6 +1,6 @@
 # Erste Schritte
 
-Installieren Sie den veröffentlichten npm-Client und rufen Sie eine laufende NENE2 JSON API auf.
+Installieren Sie den veröffentlichten npm-Client und rufen Sie eine laufende NENE2-JSON-API auf.
 
 ## Installation
 
@@ -30,7 +30,7 @@ curl -sS http://localhost:8080/health | jq .
 # erwartet: { "status": "ok", "service": "NENE2" }
 ```
 
-Ist `service` nicht `NENE2`, hört ein anderer Prozess auf dem Port:
+Ist `service` nicht `NENE2`, belegt möglicherweise ein anderer Prozess den Port. Weisen Sie ihn mit der strikten Service-Prüfung ab:
 
 ```ts
 await client.health({ strictService: true });
@@ -46,6 +46,6 @@ API-Schlüssel niemals committen.
 
 ## Nächste Schritte
 
-- [Live smoke](/de/howto/live-smoke)
-- [OpenAPI & codegen](/de/howto/openapi-codegen)
+- [Live-Smoke gegen NENE2](/de/howto/live-smoke)
+- [OpenAPI-Sync & Codegen](/de/howto/openapi-codegen)
 - [Client-API](/de/reference/client-api)
