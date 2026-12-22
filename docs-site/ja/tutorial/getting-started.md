@@ -3,12 +3,12 @@
 公開 npm パッケージを入れて、動作中の NENE2 JSON API を呼び出します。
 
 ::: tip サーバがまだ無い場合
-先に [NENE2 (PHP) の起動](../howto/install-nene2) または [nene2-python の起動](../howto/install-nene2-python)、または [知識ゼロの全体像](blank-slate-journey) を読んでください。
+先に [NENE2 (PHP) の起動](../howto/install-nene2)、[nene2-python の起動](../howto/install-nene2-python)、[知識ゼロからの全体像](blank-slate-journey) のいずれかを読んでください。
 :::
 
 ## インストール
 
-**利用側アプリ**（Vite/React フロント、Node スクリプト等）のプロジェクトルートで:
+**利用側アプリ**（Vite/React フロントエンド、Node スクリプトなど）のプロジェクトルートで:
 
 ```bash
 npm install @hideyukimori/nene2-client@^1.0.0
@@ -41,7 +41,7 @@ const client = createNene2Client({
 });
 ```
 
-API キーや JWT シークレットはコミットしないでください。[設定](/ja/reference/configuration) を参照。
+API キーや JWT シークレットはコミットしないでください。アプリでは環境変数を使用してください。詳しくは [設定](/ja/reference/configuration) を参照してください。
 
 ## API 起点の確認
 
@@ -50,7 +50,7 @@ curl -sS http://localhost:8080/health | jq .
 # 期待: { "status": "ok", "service": "NENE2" }
 ```
 
-`service` が `NENE2` でない場合、別サービスが 8080 を掴んでいます。厳格チェック:
+`service` が `NENE2` でない場合、別のプロセスが 8080 を使用している可能性があります。厳格なサービスチェックを使うと、このような応答を拒否できます:
 
 ```ts
 await client.health({ strictService: true });

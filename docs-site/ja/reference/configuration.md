@@ -3,8 +3,8 @@
 | フィールド  | 説明                                                  |
 | ----------- | ----------------------------------------------------- |
 | `baseUrl`   | API のオリジン（末尾スラッシュは除去）                |
-| `apiKey`    | `X-NENE2-API-Key`                                     |
-| `bearer`    | Bearer JWT                                            |
+| `apiKey`    | `X-NENE2-API-Key` ヘッダとして送信                    |
+| `bearer`    | `Authorization: Bearer …` として送信                  |
 | `fetch`     | テストダブルまたは polyfill を注入                    |
 | `signal`    | 全リクエストに転送                                    |
 | `timeoutMs` | リクエストごとのタイムアウト（`AbortSignal.timeout`） |
