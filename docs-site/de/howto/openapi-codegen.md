@@ -1,6 +1,6 @@
 # OpenAPI-Sync & Codegen
 
-Mitwirkende pinnen die NENE2-OpenAPI und regenerieren TypeScript-**Typen** sowie **Runtime-Guards**.
+Mitwirkende pinnen das NENE2-OpenAPI-Dokument in diesem Repo und regenerieren TypeScript-**Typen** sowie **Runtime-Guards**.
 
 ## Verzeichnislayout
 
@@ -21,13 +21,13 @@ npm run codegen:guards:check
 
 ## Workflow bei NENE2-Bump
 
-1. NENE2 merged OpenAPI-Änderung und taggt Release
-2. Issue in **nene2-js** eröffnen
+1. NENE2 mergt eine OpenAPI-Änderung und taggt ein Release
+2. Zur Synchronisierung ein Issue in **nene2-js** eröffnen
 3. `contracts:sync` → `codegen` → `codegen:guards` → `npm run check`
-4. PR aktualisiert types/guards bei geänderter Client-Oberfläche
+4. Der PR aktualisiert Typen und Guards, wenn sich die öffentliche Client-Oberfläche geändert hat
 
 Codegen umfasst **Typen** (`codegen`, ADR 0006) und **Guards** (`codegen:guards`, ADR 0007). `createNene2Client` und `src/problem/guards.ts` bleiben handgepflegt.
 
 ## Pin-Datei
 
-`contracts/nene2-openapi-pin.json` speichert git ref, OpenAPI info version und SHA-256 der YAML. `syncedFrom` bleibt ein relativer Sibling-Pfad.
+`contracts/nene2-openapi-pin.json` speichert die Git-Ref, die OpenAPI-Info-Version und den SHA-256-Hash der YAML-Datei. `syncedFrom` bleibt ein relativer Sibling-Pfad, kein absoluter Pfad auf einem Rechner.
