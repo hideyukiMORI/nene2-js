@@ -1,6 +1,6 @@
 # OpenAPI 同步与 codegen
 
-贡献者固定 NENE2 OpenAPI，并重新生成 TypeScript **类型**与 **runtime guard**。
+贡献者在本仓库中固定 NENE2 的 OpenAPI 文档，并重新生成 TypeScript **类型**与 **runtime guard**。
 
 ## 目录布局
 
@@ -22,12 +22,12 @@ npm run codegen:guards:check
 ## NENE2 更新工作流
 
 1. NENE2 合并 OpenAPI 变更并打 release tag
-2. 在 **nene2-js** 开 Issue
+2. 在 **nene2-js** 开一个 Issue 以进行同步
 3. `contracts:sync` → `codegen` → `codegen:guards` → `npm run check`
-4. 若公开 client 表面变化，PR 更新 types / guards
+4. 若公开的 client API 发生变化，则在该 PR 中更新 types / guards
 
-codegen 分 **类型**（`codegen`，ADR 0006）与 **guard**（`codegen:guards`，ADR 0007）。`createNene2Client` 与 `src/problem/guards.ts` 仍为手写维护。
+codegen 分别生成 **类型**（`codegen`，ADR 0006）与 **guard**（`codegen:guards`，ADR 0007）。`createNene2Client` 与 `src/problem/guards.ts` 仍为手写维护。
 
 ## Pin 文件
 
-`contracts/nene2-openapi-pin.json` 记录 git ref、OpenAPI info version 与 YAML 的 SHA-256。`syncedFrom` 仅使用相对 sibling 路径。
+`contracts/nene2-openapi-pin.json` 记录 git ref、OpenAPI info version 与 YAML 的 SHA-256。`syncedFrom` 始终使用相对的同级目录路径，而非本机的绝对路径。

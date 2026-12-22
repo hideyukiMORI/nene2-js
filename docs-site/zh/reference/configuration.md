@@ -5,7 +5,7 @@
 | `baseUrl`   | API 根 URL（无尾部斜杠）              |
 | `apiKey`    | `X-NENE2-API-Key`                     |
 | `bearer`    | Bearer JWT                            |
-| `fetch`     | 测试注入                              |
+| `fetch`     | 测试替身或 polyfill                   |
 | `signal`    | 转发至每个请求                        |
 | `timeoutMs` | 单次请求超时（`AbortSignal.timeout`） |
 
