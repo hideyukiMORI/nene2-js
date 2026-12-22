@@ -24,27 +24,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: '22'
-          cache: npm
-          cache-dependency-path: package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build VitePress site
-        run: npm run docs:build
-
-      - name: Replace site with redirects to ayane.co.jp
-
-        run: node scripts/pages-redirect.mjs .vitepress/dist nene2-js /nene2-js/
+      - name: Write redirect pages
+        run: node scripts/pages-redirect.mjs docs-site nene2-js /nene2-js/ _site
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: .vitepress/dist
+          path: _site
 
   deploy:
     name: Deploy to GitHub Pages

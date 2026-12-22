@@ -3,16 +3,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: [
-      'dist/',
-      '.vitepress/dist/',
-      '.vitepress/cache/',
-      'node_modules/',
-      'coverage/',
-      'tools/',
-      'scripts/',
-      'src/generated/',
-    ],
+    ignores: ['dist/', 'node_modules/', 'coverage/', 'tools/', 'scripts/', 'src/generated/'],
   },
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
