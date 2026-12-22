@@ -14,4 +14,4 @@
 
 `getProtected()` — Bearer JWT 必須。
 
-失敗時は `Nene2ClientError`。成功時はエクスポートされた型ガードで JSON を検証します。
+すべてのメソッドはエクスポートされた型ガードで JSON ボディを検証し、失敗時は `Nene2ClientError` を throw します。

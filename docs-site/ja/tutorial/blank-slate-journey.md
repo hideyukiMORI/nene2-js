@@ -29,7 +29,7 @@
 ## 経路 C — evac / フィールドトライアル
 
 - NENE2 evac ポート例: `http://localhost:18080`
-- 環境変数は [設定](../reference/configuration) と NENE2 本体ドキュメント
+- 環境変数は [設定](../reference/configuration) と NENE2 本体ドキュメントを参照
 
 ## 兄弟ディレクトリ
 
