@@ -4,7 +4,7 @@
 
 `status` (HTTP ; **`0`** = réseau/abort/timeout), `url`, `problem`, `rateLimit` (`Retry-After`, `X-RateLimit-*`).
 
-Utiliser `isNene2ClientError` pour **toutes** les erreurs client, y compris DNS/connexion.
+Utilisez `isNene2ClientError` pour **toutes** les erreurs client, y compris DNS/connexion.
 
 ## Helpers
 

@@ -23,4 +23,4 @@ await client.health({ strictService: true });
 await client.listNotes({ limit: 5 });
 ```
 
-Chemins sous `/examples/*` (OpenAPI). Multi-backend : [Smoke live](live-smoke) et `NENE2_JS_PYTHON_BASE_URL`.
+Utilisez les chemins sous `/examples/*` (parité OpenAPI avec NENE2 PHP). Pour tester plusieurs backends, consultez [Smoke test en direct](live-smoke) au sujet de `NENE2_JS_PYTHON_BASE_URL`.
