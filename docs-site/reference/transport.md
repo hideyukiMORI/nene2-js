@@ -55,21 +55,21 @@ const transport = createNene2Transport({
 | `postCsv<T>(path, csv, opts?)`     | `POST text/csv` (string)    | `opts.contentType` overridable                                                       |
 | `postBytes<T>(path, blob, opts?)`  | `POST text/csv` (raw bytes) | Bytes are never re-decoded (Shift_JIS bank CSV safe); `opts.contentType` overridable |
 
-Per-request options: `signal`, `headers` (cannot override auth), and `alsoOkStatuses` — extra statuses whose body resolves instead of throwing (e.g. `[422]` for CSV import endpoints whose rejection report is the response body).
+Per-request options: `signal`, `headers` (cannot override auth), and `alsoOkStatuses` — extra statuses that resolve with the response body instead of throwing (e.g. `[422]` for CSV import endpoints whose rejection report is the response body).
 
 ### Config
 
-| Key                    | Default    | Notes                                                           |
-| ---------------------- | ---------- | --------------------------------------------------------------- |
-| `baseUrl`              | `''`       | Origin or install-base prefix; trailing slashes stripped        |
-| `tokenStore`           | —          | Omit for unauthenticated transports                             |
-| `apiKey`               | —          | Sent as `X-NENE2-API-Key`                                       |
-| `headers`              | `{}`       | Static extras, e.g. `X-Organization-Slug`                       |
-| `credentials`          | —          | Forwarded to `fetch` (e.g. `'include'`)                         |
-| `fetch` / `timeoutMs`  | global / — | Same semantics as `createNene2Client`                           |
-| `onUnauthorized`       | —          | Fired on 401 of an authenticated request, after the token clear |
-| `onForbidden`          | —          | Fired on any 403                                                |
-| `clearTokenOnStatuses` | `[401]`    | Add `403` to also sign out on forbidden                         |
+| Key                    | Default    | Notes                                                                |
+| ---------------------- | ---------- | -------------------------------------------------------------------- |
+| `baseUrl`              | `''`       | Origin or install-base prefix; trailing slashes stripped             |
+| `tokenStore`           | —          | Omit for unauthenticated transports                                  |
+| `apiKey`               | —          | Sent as `X-NENE2-API-Key`                                            |
+| `headers`              | `{}`       | Static extras, e.g. `X-Organization-Slug`                            |
+| `credentials`          | —          | Forwarded to `fetch` (e.g. `'include'`)                              |
+| `fetch` / `timeoutMs`  | global / — | Same semantics as `createNene2Client`                                |
+| `onUnauthorized`       | —          | Fired on 401 of an authenticated request, after the token is cleared |
+| `onForbidden`          | —          | Fired on any 403                                                     |
+| `clearTokenOnStatuses` | `[401]`    | Add `403` to also sign out on forbidden                              |
 
 ### Error and 401/403 semantics
 

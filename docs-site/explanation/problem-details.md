@@ -34,4 +34,4 @@ try {
 }
 ```
 
-Type guards avoid trusting arbitrary JSON from the wire — important for security reviews and stable DX.
+Type guards spare you from trusting arbitrary JSON from the wire — important for security reviews and stable DX.

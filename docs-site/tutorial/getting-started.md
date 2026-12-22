@@ -43,16 +43,16 @@ Never commit API keys or JWT secrets. Use environment variables in apps; see [Co
 
 ## Verify the API origin
 
-Port `8080` is not always NENE2. Confirm the health shape before live smoke:
+Port `8080` is not always NENE2. Confirm the shape of the health response before running a live smoke test:
 
 ```bash
 curl -sS http://localhost:8080/health | jq .
 # expect: { "status": "ok", "service": "NENE2" }
 ```
 
-Wrong JSON (HTML, another framework) triggers a clear client error with an HTML hint.
+An unexpected response (HTML, or JSON from another framework) triggers a clear client error with an HTML hint.
 
-If `service` is not `NENE2`, another process may own the port:
+If `service` is not `NENE2`, another process may own the port. Use strict service checking to reject it:
 
 ```ts
 await client.health({ strictService: true });
@@ -66,7 +66,7 @@ Load balancers may return **503** with `status: "degraded"`:
 const health = await client.health({ allowDegraded: true });
 ```
 
-Without the option, 503 is treated as `Nene2ClientError` like any other non-success status.
+Without the option, 503 throws a `Nene2ClientError`, like any other non-success status.
 
 ## Next steps
 

@@ -2,7 +2,7 @@
 
 > Added in **v1.1.0** ([#102](https://github.com/hideyukiMORI/nene2-js/issues/102)). English and Japanese only for now; other locales will follow.
 
-Goal: replace a hand-written `frontend/src/**/client.ts` with `createNene2Transport` **without touching call sites**. Keep the product's existing `apiClient` surface as a **thin adapter** so the adopt PR stays a minimal diff.
+Goal: replace a hand-written `frontend/src/**/client.ts` with `createNene2Transport` **without touching call sites**. Keep the product's existing `apiClient` surface as a **thin adapter** so the adoption PR stays a minimal diff.
 
 ## The thin adapter pattern
 
@@ -35,9 +35,9 @@ export const apiClient = {
 } as const;
 ```
 
-What the package now guarantees for every one of these paths (backed by unit tests in `tests/transport/`):
+What the package now guarantees for every one of these methods (backed by unit tests in `tests/transport/`):
 
-- `Authorization` **and** `X-Authorization` mirror on every verb and every route (JSON / blob / multipart / CSV / bytes) — callers cannot drop it.
+- `Authorization` **and** its `X-Authorization` mirror are sent on every verb and every route (JSON / blob / multipart / CSV / bytes) — callers cannot drop the mirror.
 - Token in `sessionStorage` only (in-memory fallback outside browsers); cleared on 401 of an authenticated request and on logout (`clearToken`).
 - The token never appears in a URL.
 - Errors are RFC 9457 Problem Details mapped to `Nene2ClientError` — never raw HTML.
@@ -61,14 +61,14 @@ Vault stores a session **object**; adapt it: `{ getToken: () => authStore.getTok
 
 ### nene-clear (`frontend/src/api/client.ts`)
 
-| Existing surface                                               | Transport call                                         | Notes                                                  |
-| -------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------ |
-| `api.get/post/put/delete`                                      | `transport.get/post/put/delete`                        |                                                        |
-| `apiFetch(path, init)` (multipart/binary escape hatch)         | `transport.upload` / `transport.getBlob`               | The escape hatch disappears — the mirror is structural |
-| `storeToken/clearToken` (`sessionStorage`, `nene_clear_token`) | `createSessionTokenStore({ key: 'nene_clear_token' })` | Same key, same storage — no re-login on deploy         |
-| `subscribeAuthChange`                                          | `tokenStore.subscribe`                                 |                                                        |
-| 401 (non-login) → `clearToken()`                               | Built-in (only when a token was attached)              | Login 401 is credentials feedback — also built-in      |
-| JWT decode helpers (`isAuthenticated`, `getUserRole`)          | stay in the app                                        | Out of transport scope                                 |
+| Existing surface                                               | Transport call                                         | Notes                                                            |
+| -------------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------- |
+| `api.get/post/put/delete`                                      | `transport.get/post/put/delete`                        |                                                                  |
+| `apiFetch(path, init)` (multipart/binary escape hatch)         | `transport.upload` / `transport.getBlob`               | The escape hatch disappears — the mirror is structural           |
+| `storeToken/clearToken` (`sessionStorage`, `nene_clear_token`) | `createSessionTokenStore({ key: 'nene_clear_token' })` | Same key, same storage — no re-login on deploy                   |
+| `subscribeAuthChange`                                          | `tokenStore.subscribe`                                 |                                                                  |
+| 401 (non-login) → `clearToken()`                               | Built-in (only when a token was attached)              | A 401 on login is feedback about the credentials — also built-in |
+| JWT decode helpers (`isAuthenticated`, `getUserRole`)          | stay in the app                                        | Out of transport scope                                           |
 
 ### nene-deal (`frontend/src/shared/auth/auth-headers.ts` + api client)
 
@@ -89,7 +89,7 @@ Vault stores a session **object**; adapt it: `{ getToken: () => authStore.getTok
 | `apiUrl()` install-base prefix (ADR 0015)   | `createNene2Transport({ baseUrl: apiBasePath })`          |                                             |
 | In-memory token + silent refresh (ADR 0014) | **stays app-side**                                        | See the honest limitation below             |
 
-**Honest limitation — invoice's silent-refresh retry:** the transport does not implement invoice's 401 → `/auth/refresh` → replay loop (ADR 0014, cookie+CSRF). An invoice adapter either keeps that loop around the transport calls, or invoice migrates to the fleet sessionStorage store first. This is a product decision, not something the package should guess.
+**Honest limitation — invoice's silent-refresh retry:** the transport does not implement invoice's 401 → `/auth/refresh` → replay loop (ADR 0014, cookie+CSRF). Either an invoice adapter keeps that loop around the transport calls, or invoice migrates to the fleet sessionStorage store first. This is a product decision, not something the package should guess.
 
 ## Adapter for a custom token store
 

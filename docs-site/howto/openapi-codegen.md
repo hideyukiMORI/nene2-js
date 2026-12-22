@@ -1,6 +1,6 @@
 # OpenAPI sync & codegen
 
-Contributors pin NENE2 OpenAPI in this repo and regenerate TypeScript types and schema guards.
+Contributors pin the NENE2 OpenAPI document in this repo and regenerate TypeScript types and schema guards.
 
 ## Sibling layout
 
@@ -21,12 +21,12 @@ npm run codegen:guards:check
 
 ## Workflow on NENE2 bump
 
-1. NENE2 merges OpenAPI change and tags a release.
+1. NENE2 merges an OpenAPI change and tags a release.
 2. Open an Issue in **nene2-js** to sync.
 3. `contracts:sync` → `codegen` → `codegen:guards` → `npm run check`.
-4. PR updates guards/types if the public client surface changed.
+4. The PR updates guards/types if the public client surface changed.
 
-Codegen is **types** (`codegen`, ADR 0006) + **guards** (`codegen:guards`, ADR 0007). `createNene2Client` and `src/problem/guards.ts` stay hand-maintained.
+Codegen produces **types** (`codegen`, ADR 0006) and **guards** (`codegen:guards`, ADR 0007). `createNene2Client` and `src/problem/guards.ts` stay hand-maintained.
 
 ## Pin file
 

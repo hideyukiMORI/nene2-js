@@ -6,10 +6,10 @@
 | ----------- | -------------------------------------------- |
 | `status`    | HTTP status (`0` = network/abort/timeout)    |
 | `url`       | Request URL                                  |
-| `problem`   | Parsed Problem Details, if body matched      |
+| `problem`   | Parsed Problem Details, if the body matched  |
 | `rateLimit` | `Retry-After` / `X-RateLimit-*` when present |
 
-`isNene2ClientError(error)` type guard — use for **all** client failures including DNS and connection errors.
+`isNene2ClientError(error)` type guard — use it for **all** client failures, including DNS and connection errors.
 
 ### Rate limit backoff (429)
 
@@ -31,11 +31,11 @@ catch (error) {
 | -------------------------------------- | ------------------------------ |
 | `validationErrorsFromClientError`      | `errors[]` from a client error |
 | `validationErrorsByField`              | Map field → messages           |
-| `isNene2ValidationFailedProblem`       | Narrow Problem document        |
+| `isNene2ValidationFailedProblem`       | Narrow a Problem document      |
 | `NENE2_PROBLEM_TYPE_VALIDATION_FAILED` | Constant type URI              |
 
 ## Standalone Problem Details
 
-Exported without the client: `parseProblemDetails`, `isProblemDetails`, `isValidationProblemDetails`, `problemDetailsExtensions`, etc.
+Usable without the client: `parseProblemDetails`, `isProblemDetails`, `isValidationProblemDetails`, `problemDetailsExtensions`, etc.
 
 Useful for middleware or custom `fetch` wrappers in consumer apps.
