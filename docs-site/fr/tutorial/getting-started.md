@@ -10,7 +10,7 @@ Installez le client npm publié et appelez une API JSON NENE2 en cours d'exécut
 npm install @hideyukimori/nene2-client@^1.0.0
 ```
 
-Inutile de cloner `nene2-js` ou de le placer à côté de NENE2. Pointez `baseUrl` vers votre API NENE2 (ou nene2-python) en cours d'exécution.
+Inutile de cloner `nene2-js` ou de le placer à côté de NENE2. Faites pointer `baseUrl` vers votre API NENE2 (ou nene2-python) en cours d'exécution.
 
 Nécessite **Node 22+** (`fetch` natif) ou un navigateur moderne.
 
@@ -30,7 +30,7 @@ curl -sS http://localhost:8080/health | jq .
 # attendu : { "status": "ok", "service": "NENE2" }
 ```
 
-Si `service` n'est pas `NENE2`, un autre processus occupe peut-être le port :
+Si `service` n'est pas `NENE2`, un autre processus occupe peut-être le port. Activez la vérification stricte du service pour rejeter la réponse :
 
 ```ts
 await client.health({ strictService: true });
@@ -42,10 +42,10 @@ await client.health({ strictService: true });
 const health = await client.health({ allowDegraded: true });
 ```
 
-Ne commitez jamais de clés API ni de secrets JWT.
+Sans cette option, une réponse 503 (`status: "degraded"`) lève une `Nene2ClientError`, comme tout autre statut d'échec. Par ailleurs, ne commitez jamais de clés API ni de secrets JWT.
 
 ## Suite
 
 - [Smoke test en direct](/fr/howto/live-smoke)
 - [OpenAPI & codegen](/fr/howto/openapi-codegen)
-- [API client](/fr/reference/client-api)
+- [API createNene2Client](/fr/reference/client-api)

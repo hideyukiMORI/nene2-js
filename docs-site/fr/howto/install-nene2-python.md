@@ -1,6 +1,6 @@
 # Installer nene2-python en premier
 
-Serveur de parité Python sur le port **8000** (même contrat OpenAPI que NENE2 PHP).
+nene2-python est le serveur de parité en Python : il écoute sur le port **8000** et suit le même contrat OpenAPI que NENE2 (PHP).
 
 ```bash
 git clone https://github.com/hideyukiMORI/nene2-python.git
@@ -23,4 +23,4 @@ await client.health({ strictService: true });
 await client.listNotes({ limit: 5 });
 ```
 
-Utilisez les chemins sous `/examples/*` (parité OpenAPI avec NENE2 PHP). Pour tester plusieurs backends, consultez [Smoke test en direct](live-smoke) au sujet de `NENE2_JS_PYTHON_BASE_URL`.
+Utilisez les chemins sous `/examples/*` (parité OpenAPI avec NENE2 PHP). Pour tester plusieurs backends, consultez [Smoke test en direct](live-smoke), qui explique comment utiliser `NENE2_JS_PYTHON_BASE_URL`.
