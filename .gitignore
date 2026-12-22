@@ -15,5 +15,3 @@ coverage/
 *.log
 npm-debug.log*
 
-.vitepress/cache
-.vitepress/dist

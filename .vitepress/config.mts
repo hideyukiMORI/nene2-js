@@ -1,4 +1,8 @@
-import { defineConfig } from 'vitepress';
+// Navigation, sidebar and locale settings for the nene2-js documentation.
+// The ayane.co.jp docs build reads this file. VitePress is no longer used,
+// so `defineConfig` below is a local identity helper that only keeps the types.
+const defineConfig = <T,>(config: T): T => config;
+
 import pkg from '../package.json' with { type: 'json' };
 
 type NavLabels = {

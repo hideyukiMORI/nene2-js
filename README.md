@@ -47,7 +47,7 @@ const client = createNene2Client({
 });
 ```
 
-More examples: [howto/consume-client.md](docs/howto/consume-client.md) · [VitePress tutorial](https://ayane.co.jp/en/docs/nene2-js/tutorial/getting-started.html).
+More examples: [howto/consume-client.md](docs/howto/consume-client.md) · [Tutorial](https://ayane.co.jp/en/docs/nene2-js/tutorial/getting-started.html).
 
 ## Develop this repository (contributors)
 
@@ -189,15 +189,9 @@ It registers **12 required cases** in five groups — the `X-Authorization` mirr
 
 Setup, exemptions, the jsdom requirement, and **how to ask for the check to become required** are in [`docs/howto/transport-contract.md`](docs/howto/transport-contract.md).
 
-## Documentation site (local)
+## Documentation
 
-```bash
-npm install
-npm run docs:dev    # http://localhost:5175
-npm run docs:build  # static output → .vitepress/dist
-```
-
-Published on push to `main` via [.github/workflows/docs.yml](.github/workflows/docs.yml).
+Published at https://ayane.co.jp/en/docs/nene2-js/ (Japanese: https://ayane.co.jp/docs/nene2-js/). The sources are the Markdown files in [docs-site/](docs-site/), which preview directly on GitHub. The old GitHub Pages site redirects to ayane.co.jp.
 
 ## Contributing
 
