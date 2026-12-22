@@ -7,7 +7,7 @@
 
 TypeScript ecosystem for [NENE2](https://github.com/hideyukiMORI/NENE2): OpenAPI-aligned types, HTTP client helpers, and Problem Details utilities for apps that consume NENE2 JSON APIs.
 
-**Documentation:** https://hideyukimori.github.io/nene2-js/ (English, 日本語, Français, 中文, Português, Deutsch)
+**Documentation:** https://ayane.co.jp/en/docs/nene2-js/ (English, 日本語, Français, 中文, Português, Deutsch)
 
 **This repository is not a Node.js port of the PHP framework.** The PHP runtime stays in [NENE2](https://github.com/hideyukiMORI/NENE2). MCP stdio servers in PHP live in [nene-mcp](https://github.com/hideyukiMORI/nene-mcp).
 
@@ -47,7 +47,7 @@ const client = createNene2Client({
 });
 ```
 
-More examples: [howto/consume-client.md](docs/howto/consume-client.md) · [VitePress tutorial](https://hideyukimori.github.io/nene2-js/tutorial/getting-started).
+More examples: [howto/consume-client.md](docs/howto/consume-client.md) · [VitePress tutorial](https://ayane.co.jp/en/docs/nene2-js/tutorial/getting-started.html).
 
 ## Develop this repository (contributors)
 
