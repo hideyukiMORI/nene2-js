@@ -9,7 +9,7 @@
 | `problem`   | パース済み Problem Details（該当時）               |
 | `rateLimit` | `Retry-After` / `X-RateLimit-*`（該当時）          |
 
-`isNene2ClientError` — DNS・接続エラーも含め **すべて** のクライアント失敗に使用。
+`isNene2ClientError` — DNS・接続エラーも含め **すべて** のクライアント側の失敗の判定に使います。
 
 ## ヘルパー
 

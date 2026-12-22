@@ -21,12 +21,12 @@ npm run codegen:guards:check
 
 ## NENE2 更新時のワークフロー
 
-1. NENE2 で OpenAPI 変更をマージしリリースタグ
+1. NENE2 で OpenAPI 変更をマージし、リリースタグを付ける
 2. **nene2-js** で Issue を起票
 3. `contracts:sync` → `codegen` → `codegen:guards` → `npm run check`
-4. 公開クライアント表面が変われば PR で types / guards を更新
+4. 公開クライアントの API が変われば PR で types / guards を更新
 
-Codegen は **型**（`codegen`、ADR 0006）と **guard**（`codegen:guards`、ADR 0007）の 2 段階です。`createNene2Client` と `src/problem/guards.ts` は手維持です。
+Codegen は **型**（`codegen`、ADR 0006）と **guard**（`codegen:guards`、ADR 0007）の 2 段階です。`createNene2Client` と `src/problem/guards.ts` は手作業で保守します。
 
 ## ピンファイル
 

@@ -2,7 +2,7 @@
 
 > **v1.1.0** で追加（[#102](https://github.com/hideyukiMORI/nene2-js/issues/102)）。当面は英語・日本語のみ。他ロケールは後続で対応します。
 
-`createNene2Transport(config?)` → `Nene2Transport` — NENE2 系プロダクトのフロントエンドが使う、汎用の認証付き HTTP トランスポート。各製品が手書きしてきた配管（全リクエストへの `X-Authorization` ミラー・sessionStorage token store・RFC 9457 Problem Details エラー・401/403 フック）を、パッケージ側で 1 回だけ正しく実装したものです。
+`createNene2Transport(config?)` → `Nene2Transport` — NENE2 系プロダクトのフロントエンドが使う、汎用の認証付き HTTP トランスポート。各製品が手書きしてきた共通処理（全リクエストへの `X-Authorization` ミラー・sessionStorage token store・RFC 9457 Problem Details エラー・401/403 フック）を、パッケージ側で 1 回だけ正しく実装したものです。
 
 ## `X-Authorization` ミラーの理由
 

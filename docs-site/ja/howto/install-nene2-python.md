@@ -1,6 +1,6 @@
 # nene2-python を先に立ち上げる
 
-Python 版 NENE2 parity を **先に** 動かし、同じ OpenAPI 契約で TypeScript クライアントを試す手順です。
+NENE2 と同等の Python 版を **先に** 動かし、同じ OpenAPI 契約で TypeScript クライアントを試す手順です。
 
 ## 1. リポジトリ
 

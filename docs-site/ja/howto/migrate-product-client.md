@@ -2,7 +2,7 @@
 
 > **v1.1.0** で追加（[#102](https://github.com/hideyukiMORI/nene2-js/issues/102)）。当面は英語・日本語のみ。他ロケールは後続で対応します。
 
-目的: 手書きの `frontend/src/**/client.ts` を、**呼び出し側に触れずに** `createNene2Transport` へ置き換える。製品の既存 `apiClient` 表面は **thin adapter** として維持し、adopt PR を最小差分に保ちます。
+目的: 手書きの `frontend/src/**/client.ts` を、**呼び出し側を変更せずに** `createNene2Transport` へ置き換える。製品の既存 `apiClient` 表面は **thin adapter** として維持し、導入 PR の差分を最小限に保ちます。
 
 ## thin adapter パターン
 
@@ -35,12 +35,12 @@ export const apiClient = {
 } as const;
 ```
 
-これらすべての経路について、パッケージが保証するもの（`tests/transport/` の UT が正本）:
+これらすべてのメソッドについて、パッケージが保証するもの（`tests/transport/` の UT が正本）:
 
-- 全 verb・全経路（JSON / blob / multipart / CSV / bytes）で `Authorization` **と** `X-Authorization` ミラー — 呼び出し側は落とせない。
+- 全 verb・全経路（JSON / blob / multipart / CSV / bytes）で `Authorization` **と** `X-Authorization` ミラーを送信 — 呼び出し側でミラーを外すことはできない。
 - token は `sessionStorage` のみ（非ブラウザは in-memory フォールバック）。認証済みリクエストの 401 とログアウト（`clearToken`）で消去。
 - token が URL に載ることはない。
-- エラーは RFC 9457 Problem Details → `Nene2ClientError`。HTML のまま表面化しない。
+- エラーは RFC 9457 Problem Details → `Nene2ClientError`。生の HTML がそのまま表に出ることはない。
 
 ## 写像表（参照 4 製品の実物から）
 
@@ -80,16 +80,16 @@ Vault はセッション**オブジェクト**を保存しているため、`{ g
 
 ### nene-invoice（`frontend/src/shared/api/client.ts`）
 
-| 既存表面                                             | トランスポート呼び出し                                    | 備考                                 |
-| ---------------------------------------------------- | --------------------------------------------------------- | ------------------------------------ |
-| `apiClient.get/post/put/patch/delete`                | `transport.get/post/put/patch/delete`                     |                                      |
-| `apiClient.postCsv`                                  | `transport.postCsv(p, csv, { alsoOkStatuses: [422] })`    | 200/422 とも取込レポートで解決       |
-| `apiClient.postBytes`                                | `transport.postBytes(p, blob, { alsoOkStatuses: [422] })` | 生バイト非加工（Shift_JIS 銀行 CSV） |
-| `apiClient.getBlob`                                  | `(await transport.getBlob(p)).blob`                       |                                      |
-| `apiUrl()` インストールベース（ADR 0015）            | `createNene2Transport({ baseUrl: apiBasePath })`          |                                      |
-| in-memory token ＋サイレントリフレッシュ（ADR 0014） | **アプリ側に残る**                                        | 下記の正直な制約を参照               |
+| 既存表面                                             | トランスポート呼び出し                                    | 備考                                     |
+| ---------------------------------------------------- | --------------------------------------------------------- | ---------------------------------------- |
+| `apiClient.get/post/put/patch/delete`                | `transport.get/post/put/patch/delete`                     |                                          |
+| `apiClient.postCsv`                                  | `transport.postCsv(p, csv, { alsoOkStatuses: [422] })`    | 200/422 のどちらも取込レポートで resolve |
+| `apiClient.postBytes`                                | `transport.postBytes(p, blob, { alsoOkStatuses: [422] })` | 生バイト非加工（Shift_JIS 銀行 CSV）     |
+| `apiClient.getBlob`                                  | `(await transport.getBlob(p)).blob`                       |                                          |
+| `apiUrl()` インストールベース（ADR 0015）            | `createNene2Transport({ baseUrl: apiBasePath })`          |                                          |
+| in-memory token ＋サイレントリフレッシュ（ADR 0014） | **アプリ側に残る**                                        | 下記の既知の制約を参照                   |
 
-**正直な制約 — invoice のサイレントリフレッシュ再試行:** トランスポートは invoice の「401 → `/auth/refresh` → リプレイ」ループ（ADR 0014・cookie＋CSRF）を実装していません。invoice の adapter はこのループをトランスポート呼び出しの外側に残すか、先にフリート標準の sessionStorage store へ移行するかのどちらかです。これは製品側の判断であり、パッケージが勝手に決めるべきものではありません。
+**既知の制約 — invoice のサイレントリフレッシュ再試行:** トランスポートは invoice の「401 → `/auth/refresh` → リプレイ」ループ（ADR 0014・cookie＋CSRF）を実装していません。invoice の adapter はこのループをトランスポート呼び出しの外側に残すか、先にフリート標準の sessionStorage store へ移行するかのどちらかです。これは製品側の判断であり、パッケージが勝手に決めるべきものではありません。
 
 ## 独自 token store の適合
 
@@ -105,6 +105,6 @@ const vaultTokenStore: TokenStore = {
 ## アプリ側に残るもの
 
 - リダイレクト・その場ログイン描画・「セッション失効」通知 → `onUnauthorized` / `onForbidden` コールバック。
-- ドメインエラーへの写像（`Nene2ClientError` → 製品 `AppError` など）→ thin adapter 内。
+- ドメインエラーへのマッピング（`Nene2ClientError` → 製品 `AppError` など）→ thin adapter 内。
 - UI ゲーティング用の JWT クレームデコード・リフレッシュトークンフロー・CSRF cookie ペアリング。
-- 生 `fetch()` 禁止の ESLint（vault #118/#173・clear #265/#312 型）— 共有 config の配布は別 issue。
+- 素の `fetch()` を禁止する ESLint ルール（vault #118/#173・clear #265/#312 のパターン）— 共有 config の配布は別 issue。
