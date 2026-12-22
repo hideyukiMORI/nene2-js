@@ -8,6 +8,7 @@ Last updated: 2026-08-04 (JST)
 - [x] [#106](https://github.com/hideyukiMORI/nene2-js/issues/106) — transport: relative `baseUrl` is concatenated, not resolved — breaks under Node/jsdom. Fixed: a relative baseUrl is resolved against `location.origin` at each request.
 - [x] [#105](https://github.com/hideyukiMORI/nene2-js/issues/105) — transport: `fetch` is bound at construction, so a global swap (msw) is not picked up. Shapes the `./testing` deps: the contract takes a product's _wiring_, not a built client, because a built client can no longer be observed. Fixed: the default fetch is now read at each request.
 - [ ] [#104](https://github.com/hideyukiMORI/nene2-js/issues/104) — shared ESLint config: distribute the no-raw-`fetch` rule (phase 2 stage 3, follows #102).
+- [ ] [#153](https://github.com/hideyukiMORI/nene2-js/issues/153) — docs (i18n): follow-ups from proofreading the translated manual pages (ja / fr / de / zh): headings, items to check against the English, missing content.
 
 ## Completed (recent)
 
