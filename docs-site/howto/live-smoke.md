@@ -28,7 +28,7 @@ Backends whose URL is unset are skipped automatically.
 
 ## Field-trial evac ports
 
-Evac compose often binds **:18080**:
+The evacuation ("evac") Compose setup, used when the default port is busy, often binds to port **18080**:
 
 ```bash
 export NENE2_JS_API_BASE_URL=http://localhost:18080
@@ -37,8 +37,8 @@ npm run test:ft-marathon   # includes live evac subset when env is set
 
 ## Troubleshooting
 
-| Symptom                            | Likely cause                                     |
-| ---------------------------------- | ------------------------------------------------ |
-| Body does not match expected shape | Wrong server on `baseUrl`                        |
-| HTML hint in error                 | Reverse proxy or SPA on that port                |
-| 401 on `getProtected`              | Missing or invalid bearer / JWT secret on server |
+| Symptom                            | Likely cause                                                       |
+| ---------------------------------- | ------------------------------------------------------------------ |
+| Body does not match expected shape | Wrong server at `baseUrl`                                          |
+| HTML hint in error                 | Reverse proxy or SPA on that port                                  |
+| 401 on `getProtected`              | Missing or invalid bearer token, or wrong JWT secret on the server |

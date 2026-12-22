@@ -12,7 +12,7 @@ npm install @hideyukimori/nene2-client@^1.0.0
 
 You do not need to clone `nene2-js` or place it next to NENE2. Point `baseUrl` at your running NENE2 (or nene2-python) API.
 
-Requires **Node 22+** (native `fetch`) or a modern browser. TypeScript consumers get `.d.ts` from the package.
+Requires **Node 22+** (native `fetch`) or a modern browser. The package includes TypeScript type declarations (`.d.ts`).
 
 ## Minimal example
 
@@ -43,16 +43,16 @@ Never commit API keys or JWT secrets. Use environment variables in apps; see [Co
 
 ## Verify the API origin
 
-Port `8080` is not always NENE2. Confirm the shape of the health response before running a live smoke test:
+The server on port `8080` is not always NENE2. Confirm the shape of the health response before running a live smoke test:
 
 ```bash
 curl -sS http://localhost:8080/health | jq .
 # expect: { "status": "ok", "service": "NENE2" }
 ```
 
-An unexpected response (HTML, or JSON from another framework) triggers a clear client error with an HTML hint.
+An unexpected response (HTML, or JSON from another framework) triggers a clear client error; for HTML responses, the message includes a hint.
 
-If `service` is not `NENE2`, another process may own the port. Use strict service checking to reject it:
+If `service` is not `NENE2`, another process may be using the port. Use strict service checking to reject it:
 
 ```ts
 await client.health({ strictService: true });
@@ -66,7 +66,7 @@ Load balancers may return **503** with `status: "degraded"`:
 const health = await client.health({ allowDegraded: true });
 ```
 
-Without the option, 503 throws a `Nene2ClientError`, like any other non-success status.
+Without this option, a 503 response throws a `Nene2ClientError`, like any other non-success status.
 
 ## Next steps
 

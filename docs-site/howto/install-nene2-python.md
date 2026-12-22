@@ -1,6 +1,6 @@
 # Install nene2-python first
 
-Parity server on port **8000**:
+nene2-python is the parity server and runs on port **8000**. Clone it:
 
 ```bash
 git clone https://github.com/hideyukiMORI/nene2-python.git
@@ -14,4 +14,4 @@ createNene2Client({ baseUrl: 'http://localhost:8000' });
 await client.health({ strictService: true });
 ```
 
-See [Live smoke](live-smoke) for `NENE2_JS_PYTHON_BASE_URL`.
+See [Live smoke](live-smoke) for how to use `NENE2_JS_PYTHON_BASE_URL`.

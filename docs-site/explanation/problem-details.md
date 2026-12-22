@@ -20,7 +20,7 @@ if (problem && isNene2ValidationFailedProblem(problem)) {
 
 ## Client errors
 
-`Nene2ClientError` carries `status`, `url`, and optional `problem`:
+`Nene2ClientError` carries `status`, `url`, and an optional `problem`:
 
 ```ts
 import { Nene2ClientError, validationErrorsFromClientError } from '@hideyukimori/nene2-client';
@@ -34,4 +34,4 @@ try {
 }
 ```
 
-Type guards spare you from trusting arbitrary JSON from the wire — important for security reviews and stable DX.
+Type guards save you from having to trust arbitrary JSON from the wire, which matters for security reviews and a stable developer experience.
