@@ -1,6 +1,6 @@
 # Install NENE2 (PHP) first
 
-The npm client does not include a server. Start NENE2 before `client.smoke()`.
+The npm client does not include a server. Start NENE2 before you call `client.smoke()`.
 
 ```bash
 git clone https://github.com/hideyukiMORI/NENE2.git

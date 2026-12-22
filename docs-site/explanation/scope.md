@@ -8,17 +8,17 @@
 | ----------------- | ---------------------------------------------------- |
 | HTTP client       | `createNene2Client`, auth headers, `fetch` injection |
 | OpenAPI alignment | Pinned contract, codegen, drift checks               |
-| Problem Details   | RFC 9457 parse + validation helpers                  |
+| Problem Details   | RFC 9457 parsing + validation helpers                |
 | npm packages      | `@hideyukimori/nene2-client`                         |
 
 ## Out of scope
 
-| Area                | Owner                                                    |
-| ------------------- | -------------------------------------------------------- |
-| PHP HTTP runtime    | [NENE2](https://github.com/hideyukiMORI/NENE2)           |
-| stdio MCP server    | [nene-mcp](https://github.com/hideyukiMORI/nene-mcp)     |
-| Node framework port | [nene2-node](https://github.com/hideyukiMORI/nene2-node) |
-| Direct DB from SDK  | Forbidden — API boundary only                            |
+| Area                          | Owner                                                    |
+| ----------------------------- | -------------------------------------------------------- |
+| PHP HTTP runtime              | [NENE2](https://github.com/hideyukiMORI/NENE2)           |
+| stdio MCP server              | [nene-mcp](https://github.com/hideyukiMORI/nene-mcp)     |
+| Node framework port           | [nene2-node](https://github.com/hideyukiMORI/nene2-node) |
+| Direct DB access from the SDK | Forbidden — API boundary only                            |
 
 Full matrix: [docs/scope.md](https://github.com/hideyukiMORI/nene2-js/blob/main/docs/scope.md) in the repository.
 

@@ -15,11 +15,11 @@
 2. nene2-js syncs `contracts/openapi.yaml` and regenerates types.
 3. Apps upgrade `@hideyukimori/nene2-client` when ready.
 
-**OpenAPI wins** — if the server matches the contract, fix the client; if the server diverges, fix the server or the contract in NENE2 first.
+**OpenAPI wins** when the client and the server disagree: if the server matches the contract, fix the client; if the server diverges from it, fix the server or the contract in NENE2 first.
 
 ## What not to copy here
 
-- PHP `src/`, migrations, Compose for the PHP app
+- PHP `src/`, migrations, or the Compose setup for the PHP app
 - MCP stdio server implementation
 - Application domain logic
 

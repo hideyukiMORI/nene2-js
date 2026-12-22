@@ -4,13 +4,13 @@ Factory: `createNene2Client(config)` → `Nene2Client`.
 
 ## System / smoke
 
-| Method             | Path                   | Notes                                                                      |
-| ------------------ | ---------------------- | -------------------------------------------------------------------------- |
-| `frameworkSmoke()` | `GET /`                | Framework metadata                                                         |
-| `health(options?)` | `GET /health`          | `allowDegraded` → accept 503; `strictService` → reject non-`NENE2` service |
-| `machineHealth()`  | `GET /machine/health`  | Requires API key                                                           |
-| `ping()`           | `GET /examples/ping`   |                                                                            |
-| `smoke()`          | parallel health + ping |                                                                            |
+| Method             | Path                   | Notes                                                                                 |
+| ------------------ | ---------------------- | ------------------------------------------------------------------------------------- |
+| `frameworkSmoke()` | `GET /`                | Framework metadata                                                                    |
+| `health(options?)` | `GET /health`          | `allowDegraded` → accept 503; `strictService` → reject any service other than `NENE2` |
+| `machineHealth()`  | `GET /machine/health`  | Requires API key                                                                      |
+| `ping()`           | `GET /examples/ping`   |                                                                                       |
+| `smoke()`          | parallel health + ping |                                                                                       |
 
 ## Examples — notes
 
@@ -24,7 +24,7 @@ Factory: `createNene2Client(config)` → `Nene2Client`.
 
 ## Examples — tags
 
-Same pattern under `/examples/tags`.
+The tag methods follow the same pattern under `/examples/tags`.
 
 ## Protected
 
@@ -32,4 +32,4 @@ Same pattern under `/examples/tags`.
 | ---------------- | ------------------------- | ---------- |
 | `getProtected()` | `GET /examples/protected` | Bearer JWT |
 
-All methods validate JSON bodies with exported type guards and throw `Nene2ClientError` on failure.
+All methods validate JSON response bodies with the exported type guards and throw `Nene2ClientError` on failure.
