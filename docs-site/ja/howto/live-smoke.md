@@ -1,20 +1,38 @@
 # NENE2 への live smoke
 
-実 API 向けの統合テストは任意です。CI では fixture のみを使います。
+任意で実行する統合テストは、実際の NENE2（または同等のサーバ）のベース URL にアクセスします。CI では fixture のみを使います。
 
 ## 環境変数
 
 ```bash
+cp .env.example .env
 export NENE2_JS_API_BASE_URL=http://localhost:8080
-export NENE2_JS_PYTHON_BASE_URL=http://localhost:8000
+# optional machine + JWT for protected routes:
+# export NENE2_MACHINE_API_KEY=...
+# export NENE2_LOCAL_JWT_SECRET=...
 ```
 
-マルチバックエンド（ADR 0003）:
+## マルチバックエンドのマトリクス
+
+同じクライアントで、異なるオリジンを検証します（ADR 0003）:
 
 ```bash
 export NENE2_JS_API_BASE_URL=http://localhost:8080
 export NENE2_JS_PYTHON_BASE_URL=http://localhost:8000
+# export NENE2_JS_NODE_BASE_URL=http://localhost:3000
+
 npm test -- tests/client/live-smoke-matrix.test.ts
+```
+
+URL が設定されていないバックエンドは自動的にスキップされます。
+
+## フィールドトライアルの evac ポート
+
+evac は、既定のポートが使用中のときに使う退避用の Compose 構成で、多くの場合ポート **18080** を使います:
+
+```bash
+export NENE2_JS_API_BASE_URL=http://localhost:18080
+npm run test:ft-marathon   # includes live evac subset when env is set
 ```
 
 ## トラブルシュート
@@ -23,4 +41,4 @@ npm test -- tests/client/live-smoke-matrix.test.ts
 | ---------------------------------------- | -------------------------------------------------------------------------- |
 | レスポンスボディが想定した形と一致しない | `baseUrl` が別のサーバを指している                                         |
 | エラーに HTML に関するヒントが出る       | そのポートでリバースプロキシや SPA が動いている                            |
-| getProtected が 401                      | bearer トークンがないか無効、またはサーバ側の JWT シークレットが誤っている |
+| `getProtected` が 401                    | bearer トークンがないか無効、またはサーバ側の JWT シークレットが誤っている |

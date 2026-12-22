@@ -60,7 +60,7 @@ await client.health({ strictService: true });
 
 ## Degraded health
 
-Load balancers may return **503** with `status: "degraded"`:
+When a health check fails, `/health` returns **503** with `status: "degraded"`:
 
 ```ts
 const health = await client.health({ allowDegraded: true });

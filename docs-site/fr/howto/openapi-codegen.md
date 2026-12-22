@@ -1,4 +1,4 @@
-# Sync OpenAPI & codegen
+# Synchronisation OpenAPI et codegen
 
 Les contributeurs épinglent le document OpenAPI de NENE2 dans ce dépôt, puis régénèrent les **types** TypeScript et les **guards** de schéma.
 
@@ -19,7 +19,7 @@ npm run codegen:guards      # src/generated/guards.ts (validateurs)
 npm run codegen:guards:check
 ```
 
-## Workflow sur bump NENE2
+## Procédure lors d'une montée de version de NENE2
 
 1. NENE2 fusionne une modification OpenAPI et tague une release
 2. Ouvrir une issue dans **nene2-js** pour suivre la synchronisation
@@ -28,6 +28,6 @@ npm run codegen:guards:check
 
 Le codegen produit les **types** (`codegen`, ADR 0006) et les **guards** (`codegen:guards`, ADR 0007). `createNene2Client` et `src/problem/guards.ts` restent maintenus à la main.
 
-## Fichier pin
+## Fichier d'épinglage
 
 `contracts/nene2-openapi-pin.json` enregistre la référence git, la version déclarée dans la section info d’OpenAPI et le SHA-256 du YAML. `syncedFrom` doit rester un chemin relatif vers le dépôt voisin, et non un chemin absolu propre à votre machine.

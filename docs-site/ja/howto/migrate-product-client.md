@@ -37,7 +37,7 @@ export const apiClient = {
 
 これらすべてのメソッドについて、パッケージは次の点を保証します（`tests/transport/` のユニットテストで検証しています）:
 
-- すべての HTTP メソッドと、すべての種類のリクエスト（JSON / blob / multipart / CSV / bytes）で `Authorization` **と** `X-Authorization` ミラーを送信 — 呼び出し側でミラーを外すことはできない。
+- すべての HTTP メソッドと、すべての種類のリクエスト（JSON / blob / multipart / CSV / bytes）で `Authorization` **と** `X-Authorization` ミラーを送信 — 個々のリクエストでミラーを外すことはできない。
 - token は `sessionStorage` のみ（非ブラウザは in-memory フォールバック）。認証済みリクエストが 401 を返したときと、ログアウト時（`clearToken`）に消去。
 - token が URL に載ることはない。
 - エラーは RFC 9457 Problem Details として解釈され、`Nene2ClientError` に変換される。生の HTML がそのまま表に出ることはない。
@@ -89,7 +89,7 @@ Vault はセッション**オブジェクト**を保存しているため、`{ g
 | `apiUrl()` のインストール先プレフィックス（ADR 0015） | `createNene2Transport({ baseUrl: apiBasePath })`          |                                                      |
 | in-memory token ＋サイレントリフレッシュ（ADR 0014）  | **アプリ側に残る**                                        | 下記の既知の制約を参照                               |
 
-**既知の制約 — invoice のサイレントリフレッシュ再試行:** トランスポートは invoice の「401 → `/auth/refresh` → リプレイ」ループ（ADR 0014・cookie＋CSRF）を実装していません。invoice 側では、adapter でこのループをトランスポート呼び出しの外側に残すか、先にフリート標準の sessionStorage store へ移行するかのどちらかを選びます。これは製品側の判断であり、パッケージが勝手に決めるべきものではありません。
+**既知の制約 — invoice のサイレントリフレッシュ再試行:** トランスポートは既定では、invoice の「401 → `/auth/refresh` → リプレイ」ループ（ADR 0014・cookie＋CSRF）を実装していません。v1.2.0 以降は、invoice がオプトインの `recoverAuth` フックでリフレッシュ呼び出しを渡すと、トランスポートがリクエストを 1 回だけリプレイします。このフックを使わない場合、invoice 側では、adapter でこのループをトランスポート呼び出しの外側に残すか、先にフリート標準の sessionStorage store へ移行するかのどちらかを選びます。これは製品側の判断であり、パッケージが勝手に決めるべきものではありません。
 
 ## 独自 token store の適合
 

@@ -19,7 +19,7 @@ hero:
 features:
   - icon: 📦
     title: Published on npm
-    details: '@hideyukimori/nene2-client@1.0.0 — strict TypeScript, ESM, npm provenance. GitHub Releases tag each semver publish.'
+    details: '@hideyukimori/nene2-client — strict TypeScript, ESM, npm provenance. GitHub Releases tag each semver publish.'
 
   - icon: 📄
     title: OpenAPI first

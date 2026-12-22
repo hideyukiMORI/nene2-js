@@ -6,7 +6,7 @@
 
 ## Why the `X-Authorization` mirror
 
-Some shared-hosting front proxies (Tier A; observed on HETEML) strip the standard `Authorization` header before it reaches PHP. NENE2 backends fall back to the `X-Authorization` mirror when the standard header is missing. The transport builds all auth headers in a single internal choke point that **every** kind of request goes through — JSON verbs, blob downloads, multipart uploads, raw CSV/bytes — so no caller can drop the mirror. Auth headers are applied last; per-request headers cannot override them.
+Some shared-hosting front proxies (Tier A; observed on HETEML) strip the standard `Authorization` header before it reaches PHP. NENE2 backends fall back to the `X-Authorization` mirror when the standard header is missing. The transport builds all auth headers in a single internal choke point that **every** kind of request goes through — JSON verbs, blob downloads, multipart uploads, raw CSV/bytes — so no individual request can drop the mirror. Auth headers are applied last; per-request headers cannot override them.
 
 ## Token store
 
