@@ -1,6 +1,6 @@
 # Live smoke against NENE2
 
-Optional integration tests hit a real NENE2 (or parity) base URL. CI uses fixtures only.
+Optional integration tests hit the base URL of a real NENE2 (or parity) server. CI uses fixtures only.
 
 ## Environment
 
@@ -24,7 +24,7 @@ export NENE2_JS_PYTHON_BASE_URL=http://localhost:8000
 npm test -- tests/client/live-smoke-matrix.test.ts
 ```
 
-Unset URLs are skipped automatically.
+Backends whose URL is unset are skipped automatically.
 
 ## Field-trial evac ports
 

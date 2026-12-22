@@ -11,4 +11,4 @@ composer install
 
 Docs: https://hideyukimori.github.io/NENE2/
 
-Then [Getting started](../tutorial/getting-started).
+Then continue with [Getting started](../tutorial/getting-started).
