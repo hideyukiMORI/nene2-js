@@ -28,7 +28,7 @@ Same pattern under `/examples/tags`.
 
 ## Protected
 
-| Method           | HTTP                      |
+| Method           | Path                      | Notes      |
 | ---------------- | ------------------------- | ---------- |
 | `getProtected()` | `GET /examples/protected` | Bearer JWT |
 
