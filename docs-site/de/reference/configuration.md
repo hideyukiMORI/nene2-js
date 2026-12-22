@@ -1,12 +1,12 @@
 # Konfiguration
 
-| Feld        | Beschreibung                                  |
-| ----------- | --------------------------------------------- |
-| `baseUrl`   | API-Origin (ohne abschließenden Schrägstrich) |
-| `apiKey`    | `X-NENE2-API-Key`                             |
-| `bearer`    | Bearer JWT                                    |
-| `fetch`     | Test-Double oder Polyfill                     |
-| `signal`    | An alle Requests weitergeleitet               |
-| `timeoutMs` | Timeout pro Request (`AbortSignal.timeout`)   |
+| Feld        | Beschreibung                                            |
+| ----------- | ------------------------------------------------------- |
+| `baseUrl`   | API-Origin; abschließende Schrägstriche werden entfernt |
+| `apiKey`    | Wird als `X-NENE2-API-Key` gesendet                     |
+| `bearer`    | Wird als `Authorization: Bearer …` gesendet             |
+| `fetch`     | Test-Double oder Polyfill                               |
+| `signal`    | Wird an jede Anfrage weitergereicht                     |
+| `timeoutMs` | Timeout pro Anfrage (`AbortSignal.timeout`)             |
 
-Geheimnisse nur über Umgebungsvariablen in der App — nie im Repo.
+Das SDK leitet Zugangsdaten nur **weiter** und liest keine `.env`-Dateien. Übergeben Sie Secrets nur über Umgebungsvariablen der App und committen Sie sie niemals.
