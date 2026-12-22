@@ -30,7 +30,7 @@ catch (error) {
 | 导出项                                 | 用途                                        |
 | -------------------------------------- | ------------------------------------------- |
 | `validationErrorsFromClientError`      | 从客户端错误中取出 `errors[]`               |
-| `validationErrorsByField`              | 字段 → 消息的映射                           |
+| `validationErrorsByField`              | 字段 → 第一条消息的映射                     |
 | `isNene2ValidationFailedProblem`       | 将 Problem Details 文档的类型收窄为校验失败 |
 | `NENE2_PROBLEM_TYPE_VALIDATION_FAILED` | validation-failed 类型 URI 的常量           |
 

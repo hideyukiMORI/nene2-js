@@ -1,4 +1,4 @@
-# Smoke test en direct
+# Smoke test sur un serveur NENE2 réel
 
 Ces tests d'intégration facultatifs interrogent l'URL de base d'un vrai serveur NENE2 (ou d'un serveur de parité). La CI utilise uniquement des fixtures.
 

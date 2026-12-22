@@ -60,7 +60,7 @@ await client.health({ strictService: true });
 
 ## Santé dégradée
 
-Les répartiteurs de charge peuvent renvoyer **503** avec `status: "degraded"` :
+Lorsqu'un contrôle de santé échoue, `/health` renvoie **503** avec `status: "degraded"` :
 
 ```ts
 const health = await client.health({ allowDegraded: true });
@@ -68,8 +68,8 @@ const health = await client.health({ allowDegraded: true });
 
 Sans cette option, une réponse 503 lève une `Nene2ClientError`, comme tout autre statut d'échec.
 
-## Suite
+## Étapes suivantes
 
-- [Smoke test en direct](/fr/howto/live-smoke)
-- [OpenAPI & codegen](/fr/howto/openapi-codegen)
+- [Smoke test sur un serveur NENE2 réel](/fr/howto/live-smoke)
+- [Synchronisation OpenAPI et codegen](/fr/howto/openapi-codegen)
 - [API createNene2Client](/fr/reference/client-api)

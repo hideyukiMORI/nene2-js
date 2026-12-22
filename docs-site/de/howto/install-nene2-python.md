@@ -14,4 +14,4 @@ createNene2Client({ baseUrl: 'http://localhost:8000' });
 await client.health({ strictService: true });
 ```
 
-Wie Sie `NENE2_JS_PYTHON_BASE_URL` verwenden, erfahren Sie unter [Live-Smoke gegen NENE2](live-smoke).
+Wie Sie `NENE2_JS_PYTHON_BASE_URL` verwenden, erfahren Sie unter [Live-Smoke-Tests gegen NENE2](live-smoke).

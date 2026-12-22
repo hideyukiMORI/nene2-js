@@ -1,4 +1,4 @@
-# Live-Smoke gegen NENE2
+# Live-Smoke-Tests gegen NENE2
 
 Optionale Integrationstests greifen auf die Basis-URL eines echten NENE2-Servers (oder Paritätsservers) zu. Die CI verwendet nur Fixtures.
 

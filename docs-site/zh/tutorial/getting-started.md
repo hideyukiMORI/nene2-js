@@ -58,9 +58,9 @@ curl -sS http://localhost:8080/health | jq .
 await client.health({ strictService: true });
 ```
 
-## 降级 health
+## 降级的健康状态
 
-负载均衡器可能返回 **503**，并带有 `status: "degraded"`：
+当健康检查失败时，`/health` 返回 **503**，并带有 `status: "degraded"`：
 
 ```ts
 const health = await client.health({ allowDegraded: true });

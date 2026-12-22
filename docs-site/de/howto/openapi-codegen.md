@@ -19,7 +19,7 @@ npm run codegen:guards      # src/generated/guards.ts (Validators)
 npm run codegen:guards:check
 ```
 
-## Workflow bei NENE2-Bump
+## Ablauf bei einem NENE2-Update
 
 1. NENE2 mergt eine OpenAPI-Änderung und taggt ein Release
 2. Ein Issue in **nene2-js** eröffnen, um die Synchronisierung nachzuverfolgen

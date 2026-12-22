@@ -1,4 +1,4 @@
-# createNene2Client API
+# createNene2Client-API
 
 Factory: `createNene2Client(config)` → `Nene2Client`.
 

@@ -41,7 +41,7 @@ const protectedRoute = await client.getProtected();
 
 Committen Sie niemals API-Schlüssel oder JWT-Secrets. Verwenden Sie in Apps Umgebungsvariablen; siehe [Konfiguration](/de/reference/configuration).
 
-## API-Herkunft prüfen
+## API-Origin prüfen
 
 Der Server auf Port `8080` ist nicht immer NENE2. Prüfen Sie die Struktur der Health-Antwort, bevor Sie einen Live-Smoke-Test ausführen:
 
@@ -58,9 +58,9 @@ Ist `service` nicht `NENE2`, belegt möglicherweise ein anderer Prozess den Port
 await client.health({ strictService: true });
 ```
 
-## Degraded health
+## Eingeschränkter Health-Status
 
-Load Balancer können **503** mit `status: "degraded"` zurückgeben:
+Wenn eine Zustandsprüfung fehlschlägt, gibt `/health` **503** mit `status: "degraded"` zurück:
 
 ```ts
 const health = await client.health({ allowDegraded: true });
@@ -70,6 +70,6 @@ Ohne diese Option wirft eine 503-Antwort wie jeder andere Nicht-Erfolgsstatus ei
 
 ## Nächste Schritte
 
-- [Live-Smoke gegen NENE2](/de/howto/live-smoke)
+- [Live-Smoke-Tests gegen NENE2](/de/howto/live-smoke)
 - [OpenAPI-Sync & Codegen](/de/howto/openapi-codegen)
-- [createNene2Client API](/de/reference/client-api)
+- [createNene2Client-API](/de/reference/client-api)

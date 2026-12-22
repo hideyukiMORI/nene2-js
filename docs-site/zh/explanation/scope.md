@@ -24,4 +24,4 @@
 
 ## 版本管理
 
-npm 稳定版：**`@hideyukimori/nene2-client@1.0.0`**。公开的客户端 API 遵循 Semver；参见 [CHANGELOG](https://github.com/hideyukiMORI/nene2-js/blob/main/CHANGELOG.md) 和 [GitHub Releases](https://github.com/hideyukiMORI/nene2-js/releases)。
+npm 稳定版系列：**`@hideyukimori/nene2-client` 1.x**。公开的客户端 API 遵循 Semver；参见 [CHANGELOG](https://github.com/hideyukiMORI/nene2-js/blob/main/CHANGELOG.md) 和 [GitHub Releases](https://github.com/hideyukiMORI/nene2-js/releases)。

@@ -30,7 +30,7 @@ catch (error) {
 | Export                                 | Verwendung                                                           |
 | -------------------------------------- | -------------------------------------------------------------------- |
 | `validationErrorsFromClientError`      | `errors[]` aus einem Client-Fehler                                   |
-| `validationErrorsByField`              | Zuordnung Feld → Meldungen                                           |
+| `validationErrorsByField`              | Zuordnung Feld → erste Meldung                                       |
 | `isNene2ValidationFailedProblem`       | Grenzt ein Problem-Details-Dokument auf einen Validierungsfehler ein |
 | `NENE2_PROBLEM_TYPE_VALIDATION_FAILED` | Konstante für die Typ-URI von validation-failed                      |
 
