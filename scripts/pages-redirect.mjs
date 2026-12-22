@@ -9,30 +9,30 @@
 //     oldBase  path the old site was served under ('/NENE2/' on github.io, '/' on a custom domain)
 //
 // New URLs: English /en/docs/<slug>/, Japanese /docs/<slug>/, other locales /<lang>/docs/<slug>/.
-import fs from 'node:fs'
-import path from 'node:path'
+import fs from 'node:fs';
+import path from 'node:path';
 
-const [dist, slug, oldBase = '/'] = process.argv.slice(2)
+const [dist, slug, oldBase = '/'] = process.argv.slice(2);
 if (!dist || !slug) {
-  console.error('usage: pages-redirect.mjs <distDir> <slug> <oldBase>')
-  process.exit(2)
+  console.error('usage: pages-redirect.mjs <distDir> <slug> <oldBase>');
+  process.exit(2);
 }
-const ORIGIN = 'https://ayane.co.jp'
+const ORIGIN = 'https://ayane.co.jp';
 // VitePress locale folder -> ayane.co.jp language folder ('' = Japanese at the site root)
-const LANGS = { ja: '', fr: 'fr', zh: 'zh-hans', de: 'de', 'pt-br': 'pt-br' }
+const LANGS = { ja: '', fr: 'fr', zh: 'zh-hans', de: 'de', 'pt-br': 'pt-br' };
 
 function newUrl(rel) {
   // rel: output path relative to the old site root, e.g. 'ja/howto/x.html' or 'index.html'
-  const [first, ...rest] = rel.split('/')
-  const inLocale = Object.hasOwn(LANGS, first)
-  const lang = inLocale ? LANGS[first] : 'en'
-  const tail = (inLocale ? rest.join('/') : rel).replace(/(^|\/)index\.html$/, '$1')
-  return `${ORIGIN}${lang ? `/${lang}` : ''}/docs/${slug}/${tail}`
+  const [first, ...rest] = rel.split('/');
+  const inLocale = Object.hasOwn(LANGS, first);
+  const lang = inLocale ? LANGS[first] : 'en';
+  const tail = (inLocale ? rest.join('/') : rel).replace(/(^|\/)index\.html$/, '$1');
+  return `${ORIGIN}${lang ? `/${lang}` : ''}/docs/${slug}/${tail}`;
 }
 
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 function page(to) {
-  const u = esc(to)
+  const u = esc(to);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -46,36 +46,36 @@ function page(to) {
 <p>This documentation has moved to <a href="${u}">${u}</a>.</p>
 </body>
 </html>
-`
+`;
 }
 
 function walk(dir, base = dir) {
-  const out = []
+  const out = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, e.name)
-    if (e.isDirectory()) out.push(...walk(p, base))
-    else out.push(path.relative(base, p).split(path.sep).join('/'))
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) out.push(...walk(p, base));
+    else out.push(path.relative(base, p).split(path.sep).join('/'));
   }
-  return out
+  return out;
 }
 
-const files = walk(dist)
-const pages = files.filter((f) => f.endsWith('.html') && f !== '404.html')
-const keep = files.filter((f) => f === 'CNAME' || f === '.nojekyll')
-const kept = Object.fromEntries(keep.map((f) => [f, fs.readFileSync(path.join(dist, f))]))
+const files = walk(dist);
+const pages = files.filter((f) => f.endsWith('.html') && f !== '404.html');
+const keep = files.filter((f) => f === 'CNAME' || f === '.nojekyll');
+const kept = Object.fromEntries(keep.map((f) => [f, fs.readFileSync(path.join(dist, f))]));
 
-fs.rmSync(dist, { recursive: true, force: true })
-fs.mkdirSync(dist, { recursive: true })
-for (const [f, buf] of Object.entries(kept)) fs.writeFileSync(path.join(dist, f), buf)
+fs.rmSync(dist, { recursive: true, force: true });
+fs.mkdirSync(dist, { recursive: true });
+for (const [f, buf] of Object.entries(kept)) fs.writeFileSync(path.join(dist, f), buf);
 
 for (const rel of pages) {
-  const out = path.join(dist, rel)
-  fs.mkdirSync(path.dirname(out), { recursive: true })
-  fs.writeFileSync(out, page(newUrl(rel)))
+  const out = path.join(dist, rel);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, page(newUrl(rel)));
 }
 
 // Unknown paths (GitHub Pages serves 404.html): map the requested path the same way in the browser.
-const base = oldBase.endsWith('/') ? oldBase : oldBase + '/'
+const base = oldBase.endsWith('/') ? oldBase : oldBase + '/';
 fs.writeFileSync(
   path.join(dist, '404.html'),
   `<!doctype html>
@@ -103,5 +103,7 @@ fs.writeFileSync(
 </body>
 </html>
 `,
-)
-console.log(`pages-redirect: ${pages.length} pages -> ${ORIGIN}/…/docs/${slug}/ (kept: ${keep.join(', ') || 'none'})`)
+);
+console.log(
+  `pages-redirect: ${pages.length} pages -> ${ORIGIN}/…/docs/${slug}/ (kept: ${keep.join(', ') || 'none'})`,
+);
