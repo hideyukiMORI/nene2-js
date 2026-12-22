@@ -1,3 +1,30 @@
 # Ökosystem
 
-Dokumentation: [NENE2](https://hideyukimori.github.io/NENE2/), [nene2-python](https://hideyukimori.github.io/nene2-python/), nene2-js (diese Website).
+```text
+  [NENE2 PHP]  ──OpenAPI──►  openapi.yaml
+        ▲                         │
+        │ HTTP                    ▼
+  [Your TS app]  ◄──uses──  [@hideyukimori/nene2-client]
+        │
+        └── optional ──► [nene-mcp] (stdio, PHP)
+```
+
+## Dokumentations-Websites
+
+| Projekt      | Dokumentation                                |
+| ------------ | -------------------------------------------- |
+| NENE2 (PHP)  | https://hideyukimori.github.io/NENE2/        |
+| nene2-python | https://hideyukimori.github.io/nene2-python/ |
+| **nene2-js** | diese Website                                |
+
+## Repositories
+
+- [nene2-js](https://github.com/hideyukiMORI/nene2-js) – TypeScript-Client (Sie sind hier)
+- [NENE2](https://github.com/hideyukiMORI/NENE2) – Vertragsquelle + PHP-Runtime
+- [nene-mcp](https://github.com/hideyukiMORI/nene-mcp) – MCP-stdio-Server
+- [nene2-python](https://github.com/hideyukiMORI/nene2-python) – Python-Paritätsport
+- [nene2-node](https://github.com/hideyukiMORI/nene2-node) – Node-Framework-Port
+
+## Dokumentation für Mitwirkende
+
+Issue-Workflow, ADRs und Feldversuchsberichte liegen im Git-Repository unter `docs/` (nicht alle Seiten sind auf dieser Website gespiegelt).

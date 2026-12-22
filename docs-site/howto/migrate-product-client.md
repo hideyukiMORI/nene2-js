@@ -37,7 +37,7 @@ export const apiClient = {
 
 What the package now guarantees for every one of these methods (backed by unit tests in `tests/transport/`):
 
-- `Authorization` **and** its `X-Authorization` mirror are sent for every verb and every kind of request (JSON / blob / multipart / CSV / bytes) — callers cannot drop the mirror.
+- `Authorization` **and** its `X-Authorization` mirror are sent for every verb and every kind of request (JSON / blob / multipart / CSV / bytes) — individual requests cannot drop the mirror.
 - The token is stored only in `sessionStorage` (with an in-memory fallback outside browsers) and is cleared when an authenticated request returns 401 and on logout (`clearToken`).
 - The token never appears in a URL.
 - Errors are RFC 9457 Problem Details mapped to `Nene2ClientError` — never raw HTML.
@@ -89,7 +89,7 @@ Vault stores a session **object**; adapt it: `{ getToken: () => authStore.getTok
 | `apiUrl()` install-base prefix (ADR 0015)   | `createNene2Transport({ baseUrl: apiBasePath })`          |                                                 |
 | In-memory token + silent refresh (ADR 0014) | **stays app-side**                                        | See the known limitation below                  |
 
-**Known limitation — nene-invoice's silent-refresh retry:** the transport does not implement nene-invoice's 401 → `/auth/refresh` → replay loop (ADR 0014, cookie+CSRF). Either a nene-invoice adapter keeps that loop around the transport calls, or nene-invoice migrates to the fleet sessionStorage store first. This is a product decision, not one the package should make.
+**Known limitation — nene-invoice's silent-refresh retry:** by default, the transport does not implement nene-invoice's 401 → `/auth/refresh` → replay loop (ADR 0014, cookie+CSRF). Since v1.2.0, nene-invoice can supply its refresh call through the opt-in `recoverAuth` hook, and the transport then replays the request once. Otherwise, either a nene-invoice adapter keeps that loop around the transport calls, or nene-invoice migrates to the fleet sessionStorage store first. This is a product decision, not one the package should make.
 
 ## Adapter for a custom token store
 

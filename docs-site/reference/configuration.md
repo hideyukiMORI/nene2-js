@@ -2,14 +2,14 @@
 
 ## Nene2ClientConfig
 
-| Field       | Type            | Description                                 |
-| ----------- | --------------- | ------------------------------------------- |
-| `baseUrl`   | `string`        | API origin; trailing slashes are stripped   |
-| `apiKey`    | `string?`       | Sent as `X-NENE2-API-Key`                   |
-| `bearer`    | `string?`       | Sent as `Authorization: Bearer …`           |
-| `fetch`     | `typeof fetch?` | Test double or polyfill                     |
-| `signal`    | `AbortSignal?`  | Forwarded to every request                  |
-| `timeoutMs` | `number?`       | Per-request timeout (`AbortSignal.timeout`) |
+| Field       | Type            | Description                                                                 |
+| ----------- | --------------- | --------------------------------------------------------------------------- |
+| `baseUrl`   | `string`        | API origin; trailing slashes are stripped                                   |
+| `apiKey`    | `string?`       | Sent as `X-NENE2-API-Key`                                                   |
+| `bearer`    | `string?`       | Sent as `Authorization: Bearer …`, mirrored to `X-Authorization` by default |
+| `fetch`     | `typeof fetch?` | Test double or polyfill                                                     |
+| `signal`    | `AbortSignal?`  | Forwarded to every request                                                  |
+| `timeoutMs` | `number?`       | Per-request timeout (`AbortSignal.timeout`)                                 |
 
 ## Environment variables (apps)
 
@@ -18,7 +18,7 @@
 | `NENE2_JS_API_BASE_URL`  | Base URL for live smoke tests and local development      |
 | `NENE2_JS_OPENAPI_PATH`  | Overrides the OpenAPI file path used by `contracts:sync` |
 | `NENE2_MACHINE_API_KEY`  | API key for machine routes (see the NENE2 docs)          |
-| `NENE2_LOCAL_JWT_SECRET` | Dev JWT issuance on server                               |
+| `NENE2_LOCAL_JWT_SECRET` | JWT secret for issuing dev tokens; must match the server |
 
 The SDK **forwards** credentials; it does not read `.env` files. Never commit secrets.
 
