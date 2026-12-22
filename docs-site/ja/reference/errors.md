@@ -2,17 +2,17 @@
 
 ## Nene2ClientError
 
-| プロパティ  | 説明                                               |
-| ----------- | -------------------------------------------------- |
-| `status`    | HTTP ステータス（`0` = network / abort / timeout） |
-| `url`       | リクエスト URL                                     |
-| `problem`   | パース済み Problem Details（該当時）               |
-| `rateLimit` | `Retry-After` / `X-RateLimit-*`（該当時）          |
+| プロパティ  | 説明                                                                    |
+| ----------- | ----------------------------------------------------------------------- |
+| `status`    | HTTP ステータス（`0` = ネットワークエラー / 中断 / タイムアウト）       |
+| `url`       | リクエスト URL                                                          |
+| `problem`   | パース済み Problem Details（レスポンスボディが Problem Details の場合） |
+| `rateLimit` | `Retry-After` / `X-RateLimit-*`（ヘッダがある場合）                     |
 
-`isNene2ClientError` — DNS・接続エラーも含め **すべて** のクライアント側の失敗の判定に使います。
+`isNene2ClientError` は型ガードです。DNS エラーや接続エラーも含め、クライアントで起きる **すべて** の失敗の判定に使います。
 
 ## ヘルパー
 
 `validationErrorsFromClientError`, `validationErrorsByField`, `isNene2ValidationFailedProblem`
 
-クライアントなしでも `parseProblemDetails` 等を単体 import 可能です。
+クライアントを使わない場合でも、`parseProblemDetails` などを単体で import できます。

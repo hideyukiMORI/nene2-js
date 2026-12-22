@@ -40,10 +40,10 @@ await client.health({ strictService: true });
 await client.listNotes({ limit: 5 });
 ```
 
-マルチバックエンド検証: [live smoke](live-smoke) の `NENE2_JS_PYTHON_BASE_URL`。
+複数のバックエンドで検証する場合は、[live smoke](live-smoke) の `NENE2_JS_PYTHON_BASE_URL` の使い方を参照してください。
 
 ## 5. PHP NENE2 との交互
 
-1. nene2-python で動作確認 → 2. [NENE2 (PHP) を起動](install-nene2) → 3. 同じクライアントで `baseUrl` を `8080` に切替。
+1. nene2-python で動作を確認したら、[NENE2 (PHP) を起動](install-nene2)し、同じクライアントのまま `baseUrl` のポートを `8080` に切り替えます。
 
-全体像: [知識ゼロの全体像](../tutorial/blank-slate-journey)。
+全体像: [知識ゼロからの全体像](../tutorial/blank-slate-journey)。

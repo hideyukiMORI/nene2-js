@@ -4,7 +4,7 @@
 
 ## 登場人物（ペルソナ）
 
-| ペルソナ                | 最初に触るもの      | よくある勘違い                    |
+| ペルソナ                | 最初に触るもの      | つまずきやすい点                  |
 | ----------------------- | ------------------- | --------------------------------- |
 | TypeScript アプリ開発者 | npm クライアント    | サーバ無しで smoke できると思う   |
 | Python 開発者           | nene2-python :8000  | PHP 版とポートが違う              |
@@ -16,19 +16,19 @@
 
 1. [NENE2 を起動](../howto/install-nene2) → `http://localhost:8080`
 2. **利用側アプリ**で `npm install @hideyukimori/nene2-client@^1.0.0`（`nene2-js` の clone は不要）
-3. [はじめに](getting-started) の `createNene2Client` + `smoke()`
+3. [はじめに](getting-started) の手順で `createNene2Client` と `smoke()` を実行
 4. 必要なら [live smoke](../howto/live-smoke)
 
 ## 経路 B — nene2-python ファースト
 
 1. [nene2-python を起動](../howto/install-nene2-python) → `http://localhost:8000`
-2. 同じ npm クライアント、`baseUrl` だけ 8000（パスは `/examples/notes` など OpenAPI 準拠）
+2. 同じ npm クライアントを使い、`baseUrl` のポートだけ 8000 に変更（パスは `/examples/notes` など OpenAPI 準拠）
 3. `await client.health({ strictService: true })` でポート取り違えを検出
-4. 続けて PHP NENE2 を :8080 で起動し、マトリクス比較（`NENE2_JS_PYTHON_BASE_URL`）
+4. 続けて PHP NENE2 を :8080 で起動し、`NENE2_JS_PYTHON_BASE_URL` も設定してマトリクス比較
 
 ## 経路 C — evac / フィールドトライアル
 
-- NENE2 evac ポート例: `http://localhost:18080`
+- NENE2 の evac（既定ポートが使用中のときの退避用 Compose 構成）のポート例: `http://localhost:18080`
 - 環境変数は [設定](../reference/configuration) と NENE2 本体ドキュメントを参照
 
 ## 兄弟ディレクトリ
