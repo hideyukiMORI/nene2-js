@@ -4,4 +4,4 @@
 
 Système : `frameworkSmoke`, `health({ allowDegraded?, strictService? })`, `machineHealth`, `ping`, `smoke`.
 
-Exemples : CRUD notes/tags, `getProtected`. Erreurs → `Nene2ClientError`.
+Exemples : CRUD des notes et des tags, `getProtected`. Erreurs → `Nene2ClientError`.
