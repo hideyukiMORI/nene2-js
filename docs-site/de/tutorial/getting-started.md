@@ -4,15 +4,15 @@ Installieren Sie den veröffentlichten npm-Client und rufen Sie eine laufende NE
 
 ## Installation
 
-Im **Projektroot Ihrer App** (Vite/React-Frontend, Node-Skript usw.):
+Im **Projektstammverzeichnis Ihrer App** (Vite/React-Frontend, Node-Skript usw.):
 
 ```bash
 npm install @hideyukimori/nene2-client@^1.0.0
 ```
 
-Sie müssen `nene2-js` nicht klonen oder neben NENE2 ablegen. `baseUrl` zeigt auf Ihre laufende NENE2- (oder nene2-python-) API.
+Sie müssen `nene2-js` nicht klonen oder neben NENE2 ablegen. Setzen Sie `baseUrl` auf die URL Ihrer laufenden NENE2-API (oder nene2-python-API).
 
-**Node 22+** (nativer `fetch`) oder ein moderner Browser.
+Voraussetzung ist **Node 22+** (natives `fetch`) oder ein moderner Browser. Das Paket enthält TypeScript-Typdeklarationen (`.d.ts`).
 
 ## Minimales Beispiel
 
@@ -30,7 +30,7 @@ curl -sS http://localhost:8080/health | jq .
 # erwartet: { "status": "ok", "service": "NENE2" }
 ```
 
-Ist `service` nicht `NENE2`, belegt möglicherweise ein anderer Prozess den Port. Weisen Sie ihn mit der strikten Service-Prüfung ab:
+Ist `service` nicht `NENE2`, belegt möglicherweise ein anderer Prozess den Port. Verwenden Sie die strikte Service-Prüfung, um dessen Antworten abzuweisen:
 
 ```ts
 await client.health({ strictService: true });
@@ -42,10 +42,10 @@ await client.health({ strictService: true });
 const health = await client.health({ allowDegraded: true });
 ```
 
-API-Schlüssel niemals committen.
+Committen Sie niemals API-Schlüssel oder JWT-Secrets. Verwenden Sie in Apps Umgebungsvariablen.
 
 ## Nächste Schritte
 
 - [Live-Smoke gegen NENE2](/de/howto/live-smoke)
 - [OpenAPI-Sync & Codegen](/de/howto/openapi-codegen)
-- [Client-API](/de/reference/client-api)
+- [createNene2Client API](/de/reference/client-api)

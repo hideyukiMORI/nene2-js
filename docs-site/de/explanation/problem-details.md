@@ -1,3 +1,3 @@
 # Problem Details (RFC 9457)
 
-`Nene2ClientError` und Validierungs-Guards für strukturierte, sichere Fehlerbehandlung.
+NENE2-APIs liefern strukturierte Fehler als `application/problem+json`; `Nene2ClientError` und die Validierungs-Guards ermöglichen eine sichere Fehlerbehandlung.
