@@ -39,7 +39,7 @@ const client = createNene2Client({
 const protectedRoute = await client.getProtected();
 ```
 
-Ne commitez jamais de clés d'API ni de secrets JWT. Utilisez des variables d'environnement dans vos applications ; voir [Configuration](/fr/reference/configuration).
+Ne committez jamais de clés d'API ni de secrets JWT. Utilisez des variables d'environnement dans vos applications ; voir [Configuration](/fr/reference/configuration).
 
 ## Vérifier l'origine de l'API
 
@@ -60,7 +60,7 @@ await client.health({ strictService: true });
 
 ## Santé dégradée
 
-Lorsqu'un contrôle de santé échoue, `/health` renvoie **503** avec `status: "degraded"` :
+Lorsqu'un health check échoue, `/health` retourne **503** avec `status: "degraded"` :
 
 ```ts
 const health = await client.health({ allowDegraded: true });

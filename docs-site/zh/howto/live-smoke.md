@@ -26,7 +26,7 @@ npm test -- tests/client/live-smoke-matrix.test.ts
 
 未设置 URL 的后端会被自动跳过。
 
-## 现场试验的 evac 端口
+## Field Trial 的 evac 端口
 
 默认端口被占用时使用的备用（“evac”）Compose 配置，通常绑定到端口 **18080**：
 
@@ -39,6 +39,6 @@ npm run test:ft-marathon   # 设置环境变量后，会包含 live evac 子集
 
 | 症状                     | 可能原因                                         |
 | ------------------------ | ------------------------------------------------ |
-| 响应正文与预期结构不符   | `baseUrl` 指向了错误的服务器                     |
+| 响应体与预期结构不符     | `baseUrl` 指向了错误的服务器                     |
 | 错误信息中出现 HTML 提示 | 该端口上运行的是反向代理或 SPA                   |
 | `getProtected` 返回 401  | Bearer 令牌缺失或无效，或服务器上的 JWT 密钥错误 |

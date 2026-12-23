@@ -18,7 +18,7 @@
 | PHP HTTP 运行时       | [NENE2](https://github.com/hideyukiMORI/NENE2)           |
 | stdio MCP 服务器      | [nene-mcp](https://github.com/hideyukiMORI/nene-mcp)     |
 | Node 框架移植版       | [nene2-node](https://github.com/hideyukiMORI/nene2-node) |
-| 从 SDK 直接访问数据库 | 禁止 — 仅限 API 边界                                     |
+| 从 SDK 直接访问数据库 | 禁止——仅限 API 边界                                      |
 
 完整矩阵：见仓库中的 [docs/scope.md](https://github.com/hideyukiMORI/nene2-js/blob/main/docs/scope.md)。
 

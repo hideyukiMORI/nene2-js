@@ -38,6 +38,6 @@ features:
     details: Not a Node port of NENE2. PHP runtime stays in NENE2; MCP in nene-mcp; parity ports in nene2-python / nene2-node.
 
   - icon: 🔬
-    title: Field-trial driven
+    title: Field Trial-driven
     details: Hundreds of automated client scenarios plus ADR-backed friction cycles — DX fixes land as Issues and PRs, not silent drift.
 ---

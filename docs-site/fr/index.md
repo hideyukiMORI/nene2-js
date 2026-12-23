@@ -31,13 +31,13 @@ features:
 
   - icon: ⚡
     title: fetch natif
-    details: Pas d'axios — injection fetch, AbortSignal, health degraded optionnel.
+    details: Pas d'axios — injection fetch, AbortSignal, health degraded facultatif.
 
   - icon: 🔗
     title: Écosystème
     details: Pas un port Node de NENE2 — runtime PHP, MCP, parity Python/Node séparés.
 
   - icon: 🔬
-    title: Field trials
+    title: Field Trials
     details: Scénarios automatisés et cycle de friction ADR pour la DX.
 ---

@@ -7,7 +7,7 @@ Optionale Integrationstests greifen auf die Basis-URL eines echten NENE2-Servers
 ```bash
 cp .env.example .env
 export NENE2_JS_API_BASE_URL=http://localhost:8080
-# optional: Machine-API-Key + JWT für geschützte Routen:
+# optional: Maschinen-API-Schlüssel + JWT für geschützte Routen:
 # export NENE2_MACHINE_API_KEY=...
 # export NENE2_LOCAL_JWT_SECRET=...
 ```
@@ -26,7 +26,7 @@ npm test -- tests/client/live-smoke-matrix.test.ts
 
 Backends, deren URL nicht gesetzt ist, werden automatisch übersprungen.
 
-## Ausweichports für Feldversuche
+## Ausweichports für Field Trials
 
 Das Ausweich-Setup („evac“) für Compose, das bei belegtem Standardport verwendet wird, bindet häufig an Port **18080**:
 

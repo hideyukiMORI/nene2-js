@@ -1,6 +1,6 @@
 # Umfang und Zielsetzung
 
-**nene2-js** macht NENE2-JSON-APIs in TypeScript komfortabel und typsicher nutzbar, ohne zu einer zweiten Framework-Runtime zu werden.
+**nene2-js** macht NENE2-JSON-APIs in TypeScript komfortabel und typsicher nutzbar, ohne zu einer zweiten Framework-Laufzeit zu werden.
 
 ## Im Umfang enthalten
 
@@ -15,7 +15,7 @@
 
 | Bereich                         | Zuständig                                                |
 | ------------------------------- | -------------------------------------------------------- |
-| PHP-HTTP-Runtime                | [NENE2](https://github.com/hideyukiMORI/NENE2)           |
+| PHP-HTTP-Laufzeit               | [NENE2](https://github.com/hideyukiMORI/NENE2)           |
 | stdio-MCP-Server                | [nene-mcp](https://github.com/hideyukiMORI/nene-mcp)     |
 | Node-Portierung des Frameworks  | [nene2-node](https://github.com/hideyukiMORI/nene2-node) |
 | Direkter DB-Zugriff aus dem SDK | Nicht erlaubt – nur über die API-Grenze                  |

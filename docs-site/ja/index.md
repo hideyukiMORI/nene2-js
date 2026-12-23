@@ -38,6 +38,6 @@ features:
     details: NENE2 の Node 移植ではない。PHP は NENE2、MCP は nene-mcp、parity は nene2-python 等。
 
   - icon: 🔬
-    title: フィールドトライアル駆動
+    title: Field Trial 駆動
     details: 大量の自動シナリオと ADR 摩擦サイクル — DX 改善は Issue/PR で明示的に。
 ---

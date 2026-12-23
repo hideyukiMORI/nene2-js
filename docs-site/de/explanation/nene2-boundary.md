@@ -2,12 +2,12 @@
 
 ## Rollen
 
-| Repository       | Zuständigkeit                                |
-| ---------------- | -------------------------------------------- |
-| **NENE2**        | PHP-Runtime, OpenAPI-Erstellung, MCP-Katalog |
-| **nene2-js**     | TypeScript-Consumer-SDK                      |
-| **nene2-python** | Funktionsgleiche Python-Portierung           |
-| **nene-mcp**     | PHP-stdio-MCP (unabhängig von diesem Client) |
+| Repository       | Zuständigkeit                                 |
+| ---------------- | --------------------------------------------- |
+| **NENE2**        | PHP-Laufzeit, OpenAPI-Erstellung, MCP-Katalog |
+| **nene2-js**     | TypeScript-Consumer-SDK                       |
+| **nene2-python** | Funktionsgleiche Python-Portierung            |
+| **nene-mcp**     | PHP-stdio-MCP (unabhängig von diesem Client)  |
 
 ## Ablauf bei Vertragsänderungen
 

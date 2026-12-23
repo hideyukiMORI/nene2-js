@@ -23,4 +23,4 @@
 - MCP stdio 服务器实现
 - 应用的领域逻辑
 
-另见[生态地图](/zh/integrations/ecosystem)。
+另见[生态系统地图](/zh/integrations/ecosystem)。

@@ -2,7 +2,7 @@
 
 公開 npm パッケージを入れて、動作中の NENE2 JSON API を呼び出します。
 
-::: tip サーバがまだ無い場合
+::: tip サーバーがまだない場合
 先に [NENE2 (PHP) の起動](../howto/install-nene2)、[nene2-python の起動](../howto/install-nene2-python)、[知識ゼロからの全体像](blank-slate-journey) のいずれかを読んでください。
 :::
 
@@ -47,7 +47,7 @@ API キーや JWT シークレットはコミットしないでください。�
 
 ## API 起点の確認
 
-ポート `8080` のサーバが NENE2 とは限りません。live smoke を実行する前に、ヘルスレスポンスの形を確認してください:
+ポート `8080` のサーバーが NENE2 とは限りません。live smoke を実行する前に、ヘルスレスポンスの形を確認してください:
 
 ```bash
 curl -sS http://localhost:8080/health | jq .
@@ -70,7 +70,7 @@ await client.health({ strictService: true });
 const health = await client.health({ allowDegraded: true });
 ```
 
-このオプションを付けない場合、503 レスポンスは他の成功以外のステータスと同じく `Nene2ClientError` を throw します。
+このオプションを付けない場合、503 レスポンスは他の成功以外のステータスと同じく `Nene2ClientError` をスローします。
 
 ## 次のステップ
 

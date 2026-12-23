@@ -13,10 +13,10 @@ cd nene2-python
 
 ```bash
 # リポジトリ README に従う（uv / pip など）
-# 既定の開発 URL は http://localhost:8000
+# デフォルトの開発 URL は http://localhost:8000
 ```
 
-公式: [nene2-python ドキュメント](https://hideyukimori.github.io/nene2-python/ja/)
+公式: [nene2-python マニュアル](https://hideyukimori.github.io/nene2-python/ja/)
 
 ## 3. ヘルス確認
 
