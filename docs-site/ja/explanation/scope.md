@@ -4,19 +4,19 @@
 
 ## 対象
 
-| 領域              | 例                                              |
-| ----------------- | ----------------------------------------------- |
+| 領域              | 例                                                |
+| ----------------- | ------------------------------------------------- |
 | HTTP クライアント | `createNene2Client`、認証ヘッダー、`fetch` の注入 |
-| OpenAPI との整合  | 契約のピン留め、codegen、drift チェック         |
-| Problem Details   | RFC 9457 のパース + バリデーション用ヘルパー    |
-| npm パッケージ    | `@hideyukimori/nene2-client`                    |
+| OpenAPI との整合  | 契約のピン留め、codegen、drift チェック           |
+| Problem Details   | RFC 9457 のパース + バリデーション用ヘルパー      |
+| npm パッケージ    | `@hideyukimori/nene2-client`                      |
 
 ## 対象外
 
 | 領域                       | 担当                                                     |
 | -------------------------- | -------------------------------------------------------- |
 | PHP HTTP ランタイム        | [NENE2](https://github.com/hideyukiMORI/NENE2)           |
-| stdio MCP サーバー           | [nene-mcp](https://github.com/hideyukiMORI/nene-mcp)     |
+| stdio MCP サーバー         | [nene-mcp](https://github.com/hideyukiMORI/nene-mcp)     |
 | Node フレームワーク移植版  | [nene2-node](https://github.com/hideyukiMORI/nene2-node) |
 | SDK からの DB 直接アクセス | 禁止 — API 境界のみ                                      |
 

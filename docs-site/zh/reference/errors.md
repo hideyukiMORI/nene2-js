@@ -2,12 +2,12 @@
 
 ## Nene2ClientError
 
-| 属性        | 描述                                                            |
-| ----------- | --------------------------------------------------------------- |
-| `status`    | HTTP 状态码（`0` = 网络错误/请求中止/超时）                     |
-| `url`       | 请求 URL                                                        |
+| 属性        | 描述                                                          |
+| ----------- | ------------------------------------------------------------- |
+| `status`    | HTTP 状态码（`0` = 网络错误/请求中止/超时）                   |
+| `url`       | 请求 URL                                                      |
 | `problem`   | 解析后的 Problem Details（当响应体是 Problem Details 文档时） |
-| `rateLimit` | `Retry-After` / `X-RateLimit-*`（存在时）                       |
+| `rateLimit` | `Retry-After` / `X-RateLimit-*`（存在时）                     |
 
 `isNene2ClientError(error)` 是类型守卫；请用它判断**所有**客户端错误，包括 DNS 错误和连接错误。
 
@@ -27,7 +27,7 @@ catch (error) {
 
 ## 辅助函数
 
-| 导出                                 | 用途                                        |
+| 导出                                   | 用途                                        |
 | -------------------------------------- | ------------------------------------------- |
 | `validationErrorsFromClientError`      | 从客户端错误中取出 `errors[]`               |
 | `validationErrorsByField`              | 字段 → 第一条消息的映射                     |

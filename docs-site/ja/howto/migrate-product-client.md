@@ -46,15 +46,15 @@ export const apiClient = {
 
 ### nene-vault（`frontend/src/shared/api/client.ts`）
 
-| 既存の API                                           | トランスポート呼び出し                                          | 備考                                                   |
-| ---------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------ |
-| `apiClient.get(p, signal)`                           | `transport.get(p, { signal })`                                  |                                                        |
-| `apiClient.post/patch`                               | `transport.post/patch(p, body)`                                 |                                                        |
-| `apiClient.delete`                                   | `transport.delete(p)`                                           |                                                        |
-| `apiClient.upload`                                   | `transport.upload(p, formData)`                                 | boundary の扱いも同一（`Content-Type` 手動設定なし）   |
-| `apiClient.postBlob`                                 | `transport.postBlob(p, body)`                                   | `BlobDownload { blob, filename }` の形も一致           |
-| `apiClient.getBlob`                                  | `(await transport.getBlob(p, { signal })).blob`                 |                                                        |
-| `credentials: 'include'`                             | `createNene2Transport({ credentials: 'include' })`              |                                                        |
+| 既存の API                                           | トランスポート呼び出し                                            | 備考                                                   |
+| ---------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------ |
+| `apiClient.get(p, signal)`                           | `transport.get(p, { signal })`                                    |                                                        |
+| `apiClient.post/patch`                               | `transport.post/patch(p, body)`                                   |                                                        |
+| `apiClient.delete`                                   | `transport.delete(p)`                                             |                                                        |
+| `apiClient.upload`                                   | `transport.upload(p, formData)`                                   | boundary の扱いも同一（`Content-Type` 手動設定なし）   |
+| `apiClient.postBlob`                                 | `transport.postBlob(p, body)`                                     | `BlobDownload { blob, filename }` の形も一致           |
+| `apiClient.getBlob`                                  | `(await transport.getBlob(p, { signal })).blob`                   |                                                        |
+| `credentials: 'include'`                             | `createNene2Transport({ credentials: 'include' })`                |                                                        |
 | 401 → `authStore.clearSession()`・403 → `/forbidden` | `authStore` を `TokenStore` に適合させるアダプター＋`onForbidden` | Vault はセッションオブジェクトを保持したまま適合できる |
 
 Vault はセッション**オブジェクト**を保存しているため、`{ getToken: () => authStore.getToken(), clearToken: () => authStore.clearSession() }` で適合させます。

@@ -4,7 +4,7 @@
 
 | Propriété   | Description                                                                        |
 | ----------- | ---------------------------------------------------------------------------------- |
-| `status`    | Statut HTTP (`0` = erreur réseau, annulation ou délai d'expiration dépassé)           |
+| `status`    | Statut HTTP (`0` = erreur réseau, annulation ou délai d'expiration dépassé)        |
 | `url`       | URL de la requête                                                                  |
 | `problem`   | Problem Details analysé, si le corps de la réponse est un document Problem Details |
 | `rateLimit` | `Retry-After` / `X-RateLimit-*` s'ils sont présents                                |

@@ -50,7 +50,7 @@ const transport = createNene2Transport({
 | `patch<T>(path, body?, opts?)`     | `PATCH` JSON                |                                                                                            |
 | `delete<T = void>(path, opts?)`    | `DELETE`                    | 204 または空ボディの場合は `undefined` で resolve                                          |
 | `getBlob(path, opts?)`             | `GET` バイナリ              | → `{ blob, filename }`（`Content-Disposition` からファイル名）                             |
-| `postBlob(path, body?, opts?)`     | `POST` JSON → バイナリ      | リクエストボディでフィルター条件を渡すエクスポートなど                                       |
+| `postBlob(path, body?, opts?)`     | `POST` JSON → バイナリ      | リクエストボディでフィルター条件を渡すエクスポートなど                                     |
 | `upload<T>(path, formData, opts?)` | `POST` multipart            | `Content-Type` は未設定（ブラウザが boundary を付与）                                      |
 | `postCsv<T>(path, csv, opts?)`     | `POST text/csv`（文字列）   | `opts.contentType` で上書き可                                                              |
 | `postBytes<T>(path, blob, opts?)`  | `POST text/csv`（生バイト） | バイト列を再デコードしない（Shift_JIS の銀行 CSV でも安全）。`opts.contentType` で上書き可 |
@@ -59,12 +59,12 @@ const transport = createNene2Transport({
 
 ### 設定
 
-| キー                   | デフォルト       | 備考                                                                      |
+| キー                   | デフォルト | 備考                                                                      |
 | ---------------------- | ---------- | ------------------------------------------------------------------------- |
 | `baseUrl`              | `''`       | オリジンまたはインストール先のパスプレフィックス。末尾スラッシュは除去    |
 | `tokenStore`           | —          | 認証を使わないトランスポートでは省略                                      |
 | `apiKey`               | —          | `X-NENE2-API-Key` として送信                                              |
-| `headers`              | `{}`       | 固定ヘッダー（例: `X-Organization-Slug`）                                   |
+| `headers`              | `{}`       | 固定ヘッダー（例: `X-Organization-Slug`）                                 |
 | `credentials`          | —          | `fetch` へ転送（例: `'include'`）                                         |
 | `fetch` / `timeoutMs`  | global / — | `createNene2Client` と同じ意味                                            |
 | `onUnauthorized`       | —          | 認証済みリクエストの 401 時（token 消去後）に発火                         |

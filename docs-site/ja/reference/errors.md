@@ -7,7 +7,7 @@
 | `status`    | HTTP ステータス（`0` = ネットワークエラー / 中断 / タイムアウト）       |
 | `url`       | リクエスト URL                                                          |
 | `problem`   | パース済み Problem Details（レスポンスボディが Problem Details の場合） |
-| `rateLimit` | `Retry-After` / `X-RateLimit-*`（ヘッダーがある場合）                     |
+| `rateLimit` | `Retry-After` / `X-RateLimit-*`（ヘッダーがある場合）                   |
 
 `isNene2ClientError(error)` は型ガードです。DNS エラーや接続エラーも含め、クライアントで起きる **すべて** の失敗の判定に使います。
 

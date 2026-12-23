@@ -9,7 +9,7 @@
 | `bearer`    | `string?`       | Envoyé sous la forme `Authorization: Bearer …`, avec miroir dans `X-Authorization` par défaut |
 | `fetch`     | `typeof fetch?` | Double de test ou polyfill                                                                    |
 | `signal`    | `AbortSignal?`  | Transmis à chaque requête                                                                     |
-| `timeoutMs` | `number?`       | Délai d'expiration par requête (`AbortSignal.timeout`)                                                   |
+| `timeoutMs` | `number?`       | Délai d'expiration par requête (`AbortSignal.timeout`)                                        |
 
 ## Variables d'environnement (applications)
 

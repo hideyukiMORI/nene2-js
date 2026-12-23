@@ -5,7 +5,7 @@
 | リポジトリ       | 役割                                         |
 | ---------------- | -------------------------------------------- |
 | **NENE2**        | PHP ランタイム、OpenAPI の作成、MCP カタログ |
-| **nene2-js**     | TypeScript コンシューマー SDK                  |
+| **nene2-js**     | TypeScript コンシューマー SDK                |
 | **nene2-python** | NENE2 と同等の Python 移植版                 |
 | **nene-mcp**     | PHP 製の stdio MCP（このクライアントとは別） |
 
