@@ -39,7 +39,7 @@ const client = createNene2Client({
 const protectedRoute = await client.getProtected();
 ```
 
-Ne commitez jamais de clés API ni de secrets JWT. Utilisez des variables d'environnement dans vos applications ; voir [Configuration](/fr/reference/configuration).
+Ne commitez jamais de clés d'API ni de secrets JWT. Utilisez des variables d'environnement dans vos applications ; voir [Configuration](/fr/reference/configuration).
 
 ## Vérifier l'origine de l'API
 

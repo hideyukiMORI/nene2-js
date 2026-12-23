@@ -17,7 +17,7 @@
 | ------------------------------- | -------------------------------------------------------- |
 | PHP-HTTP-Runtime                | [NENE2](https://github.com/hideyukiMORI/NENE2)           |
 | stdio-MCP-Server                | [nene-mcp](https://github.com/hideyukiMORI/nene-mcp)     |
-| Node-Framework-Port             | [nene2-node](https://github.com/hideyukiMORI/nene2-node) |
+| Node-Portierung des Frameworks  | [nene2-node](https://github.com/hideyukiMORI/nene2-node) |
 | Direkter DB-Zugriff aus dem SDK | Nicht erlaubt – nur über die API-Grenze                  |
 
 Vollständige Matrix: [docs/scope.md](https://github.com/hideyukiMORI/nene2-js/blob/main/docs/scope.md) im Repository.

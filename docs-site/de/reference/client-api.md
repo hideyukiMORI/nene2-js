@@ -32,4 +32,4 @@ Die Tag-Methoden folgen demselben Muster unter `/examples/tags`.
 | ---------------- | ------------------------- | ---------- |
 | `getProtected()` | `GET /examples/protected` | Bearer-JWT |
 
-Alle Methoden validieren JSON-Antwort-Bodies mit den exportierten Type-Guards und werfen bei Fehlern `Nene2ClientError`.
+Alle Methoden validieren JSON-Antwort-Bodys mit den exportierten Type-Guards und werfen bei Fehlern `Nene2ClientError`.

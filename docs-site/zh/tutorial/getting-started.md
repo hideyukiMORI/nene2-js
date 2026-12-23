@@ -43,7 +43,7 @@ const protectedRoute = await client.getProtected();
 
 ## 确认 API 来源
 
-端口 `8080` 上的服务器不一定是 NENE2。运行实时冒烟测试之前，请先确认 health 响应的结构：
+端口 `8080` 上的服务器不一定是 NENE2。运行真实服务器冒烟测试之前，请先确认 health 响应的结构：
 
 ```bash
 curl -sS http://localhost:8080/health | jq .
@@ -70,6 +70,6 @@ const health = await client.health({ allowDegraded: true });
 
 ## 下一步
 
-- [NENE2 实时冒烟测试](/zh/howto/live-smoke)
+- [NENE2 真实服务器冒烟测试](/zh/howto/live-smoke)
 - [OpenAPI 同步与 codegen](/zh/howto/openapi-codegen)
 - [客户端 API](/zh/reference/client-api)

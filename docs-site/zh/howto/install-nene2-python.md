@@ -14,4 +14,4 @@ createNene2Client({ baseUrl: 'http://localhost:8000' });
 await client.health({ strictService: true });
 ```
 
-`NENE2_JS_PYTHON_BASE_URL` 的用法请参阅 [NENE2 实时冒烟测试](live-smoke)。
+`NENE2_JS_PYTHON_BASE_URL` 的用法请参阅 [NENE2 真实服务器冒烟测试](live-smoke)。
