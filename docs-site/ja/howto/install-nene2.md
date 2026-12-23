@@ -1,6 +1,6 @@
 # NENE2 (PHP) を先に立ち上げる
 
-npm クライアントにサーバは含まれないため、**TypeScript クライアントだけ** を入れても API は動きません。まず NENE2 JSON API を起動してください。
+npm クライアントにサーバーは含まれないため、**TypeScript クライアントだけ** を入れても API は動きません。まず NENE2 JSON API を起動してください。
 
 ## 1. リポジトリを取得
 
@@ -22,11 +22,11 @@ cd NENE2
 
 ```bash
 composer install
-# プロジェクトの README / 公式ドキュメントに従い PHP サーバを起動
-# 既定は http://localhost:8080
+# プロジェクトの README / 公式マニュアルに従い PHP サーバーを起動
+# デフォルトは http://localhost:8080
 ```
 
-詳細は [NENE2 公式ドキュメント（日本語）](https://hideyukimori.github.io/NENE2/ja/) を参照してください。
+詳細は [NENE2 公式マニュアル（日本語）](https://hideyukimori.github.io/NENE2/ja/) を参照してください。
 
 ## 3. ヘルス確認
 

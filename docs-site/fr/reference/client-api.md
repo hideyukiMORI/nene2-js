@@ -4,7 +4,7 @@ Fabrique : `createNene2Client(config)` → `Nene2Client`.
 
 ## Système / smoke
 
-| Méthode            | Chemin                     | Remarques                                                                                |
+| Méthode            | Chemin                     | Notes                                                                                    |
 | ------------------ | -------------------------- | ---------------------------------------------------------------------------------------- |
 | `frameworkSmoke()` | `GET /`                    | Métadonnées du framework                                                                 |
 | `health(options?)` | `GET /health`              | `allowDegraded` → accepte 503 ; `strictService` → rejette tout service autre que `NENE2` |
@@ -24,11 +24,11 @@ Fabrique : `createNene2Client(config)` → `Nene2Client`.
 
 ## Exemples — tags
 
-Les méthodes des tags suivent le même modèle sous `/examples/tags`.
+Les méthodes des tags suivent le même pattern sous `/examples/tags`.
 
 ## Routes protégées
 
-| Méthode          | Chemin                    | Remarques  |
+| Méthode          | Chemin                    | Notes      |
 | ---------------- | ------------------------- | ---------- |
 | `getProtected()` | `GET /examples/protected` | JWT Bearer |
 

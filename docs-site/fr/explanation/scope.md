@@ -22,6 +22,6 @@
 
 Matrice complète : [docs/scope.md](https://github.com/hideyukiMORI/nene2-js/blob/main/docs/scope.md) dans le dépôt.
 
-## Gestion des versions
+## Versionnage
 
 Série de versions npm stable : **`@hideyukimori/nene2-client` 1.x**. Semver s'applique à l'interface publique du client ; voir le [CHANGELOG](https://github.com/hideyukiMORI/nene2-js/blob/main/CHANGELOG.md) et les [GitHub Releases](https://github.com/hideyukiMORI/nene2-js/releases).

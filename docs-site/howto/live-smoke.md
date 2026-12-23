@@ -26,7 +26,7 @@ npm test -- tests/client/live-smoke-matrix.test.ts
 
 Backends whose URL is unset are skipped automatically.
 
-## Field-trial evac ports
+## Field Trial evac ports
 
 The evacuation ("evac") Compose setup, used when the default port is busy, often binds to port **18080**:
 

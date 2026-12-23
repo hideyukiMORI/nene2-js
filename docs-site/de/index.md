@@ -4,7 +4,7 @@ layout: home
 hero:
   name: 'nene2-js'
   text: 'TypeScript-Client für NENE2'
-  tagline: OpenAPI-konforme Typen, typisiertes fetch, RFC 9457 Problem Details — Node 22+ und Browser, keine Runtime-Abhängigkeiten.
+  tagline: OpenAPI-konforme Typen, typisiertes fetch, RFC 9457 Problem Details — Node 22+ und Browser, keine Laufzeitabhängigkeiten.
   actions:
     - theme: brand
       text: Loslegen →

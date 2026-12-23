@@ -1,6 +1,6 @@
 # createNene2Client API
 
-ファクトリ: `createNene2Client(config)` → `Nene2Client`。
+ファクトリー: `createNene2Client(config)` → `Nene2Client`。
 
 ## システム
 
@@ -32,4 +32,4 @@ tags のメソッドも `/examples/tags` 配下で同じ形式です。
 | ---------------- | ------------------------- | ---------- |
 | `getProtected()` | `GET /examples/protected` | Bearer JWT |
 
-すべてのメソッドはエクスポートされた型ガードで JSON レスポンスボディを検証し、失敗時は `Nene2ClientError` を throw します。
+すべてのメソッドはエクスポートされた型ガードで JSON レスポンスボディを検証し、失敗時は `Nene2ClientError` をスローします。

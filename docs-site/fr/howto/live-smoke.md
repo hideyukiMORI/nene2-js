@@ -26,7 +26,7 @@ npm test -- tests/client/live-smoke-matrix.test.ts
 
 Les backends dont l'URL n'est pas définie sont automatiquement ignorés.
 
-## Ports d'évacuation des essais sur le terrain
+## Ports d'évacuation des Field Trials
 
 La configuration Compose d'évacuation (« evac »), utilisée lorsque le port par défaut est occupé, écoute souvent sur le port **18080** :
 
@@ -41,4 +41,4 @@ npm run test:ft-marathon   # inclut le sous-ensemble evac en direct si l'env est
 | ---------------------------------------------- | ----------------------------------------------------------------------- |
 | Le corps ne correspond pas à la forme attendue | Mauvais serveur à l'adresse `baseUrl`                                   |
 | Indication HTML dans l'erreur                  | Reverse proxy ou SPA sur ce port                                        |
-| 401 sur `getProtected`                         | Jeton Bearer manquant ou invalide, ou mauvais secret JWT sur le serveur |
+| 401 sur `getProtected`                         | Token Bearer manquant ou invalide, ou mauvais secret JWT sur le serveur |

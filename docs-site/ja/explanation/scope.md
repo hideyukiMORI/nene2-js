@@ -2,21 +2,21 @@
 
 **nene2-js** は NENE2 JSON API を TypeScript で快適・型安全に使うためのクライアントです。もう一つのフレームワークランタイムを目指すものではありません。
 
-## スコープ内
+## 対象
 
 | 領域              | 例                                              |
 | ----------------- | ----------------------------------------------- |
-| HTTP クライアント | `createNene2Client`、認証ヘッダ、`fetch` の注入 |
+| HTTP クライアント | `createNene2Client`、認証ヘッダー、`fetch` の注入 |
 | OpenAPI との整合  | 契約のピン留め、codegen、drift チェック         |
 | Problem Details   | RFC 9457 のパース + バリデーション用ヘルパー    |
 | npm パッケージ    | `@hideyukimori/nene2-client`                    |
 
-## スコープ外
+## 対象外
 
 | 領域                       | 担当                                                     |
 | -------------------------- | -------------------------------------------------------- |
 | PHP HTTP ランタイム        | [NENE2](https://github.com/hideyukiMORI/NENE2)           |
-| stdio MCP サーバ           | [nene-mcp](https://github.com/hideyukiMORI/nene-mcp)     |
+| stdio MCP サーバー           | [nene-mcp](https://github.com/hideyukiMORI/nene-mcp)     |
 | Node フレームワーク移植版  | [nene2-node](https://github.com/hideyukiMORI/nene2-node) |
 | SDK からの DB 直接アクセス | 禁止 — API 境界のみ                                      |
 

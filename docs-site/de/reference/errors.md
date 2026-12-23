@@ -6,7 +6,7 @@
 | ----------- | ---------------------------------------------------------------------------------- |
 | `status`    | HTTP-Status (`0` = Netzwerkfehler, Abbruch oder Timeout)                           |
 | `url`       | URL der Anfrage                                                                    |
-| `problem`   | Geparste Problem Details, sofern der Antwort-Body ein Problem-Details-Dokument ist |
+| `problem`   | Geparste Problem Details, sofern der Response-Body ein Problem-Details-Dokument ist |
 | `rateLimit` | `Retry-After` / `X-RateLimit-*`, sofern vorhanden                                  |
 
 `isNene2ClientError(error)` ist ein Type-Guard; verwenden Sie ihn für **alle** Client-Fehler, auch bei DNS- und Verbindungsfehlern.

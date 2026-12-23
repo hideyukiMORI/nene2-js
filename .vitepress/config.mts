@@ -164,7 +164,7 @@ const enSide: SidebarLabels = {
 
 const jaNav: NavLabels = {
   tutorial: 'チュートリアル',
-  howto: 'HOWTO',
+  howto: 'ハウツー',
   explanation: '解説',
   reference: 'リファレンス',
   integrations: '連携',
@@ -174,7 +174,7 @@ const jaSide: SidebarLabels = {
   tutorialGroup: 'チュートリアル',
   gettingStarted: 'はじめに',
   blankSlate: '知識ゼロの全体像',
-  howtoGroup: 'HOWTO',
+  howtoGroup: 'ハウツー',
   installNene2: 'NENE2 (PHP) の起動',
   installPython: 'nene2-python の起動',
   liveSmoke: 'NENE2 への live smoke',
@@ -196,7 +196,7 @@ const jaSide: SidebarLabels = {
 const frNav: NavLabels = {
   tutorial: 'Tutoriel',
   howto: 'Guides',
-  explanation: 'Explication',
+  explanation: 'Explications',
   reference: 'Référence',
   integrations: 'Intégrations',
 };
@@ -208,9 +208,9 @@ const frSide: SidebarLabels = {
   howtoGroup: 'Guides pratiques',
   installNene2: 'Installer NENE2',
   installPython: 'Installer nene2-python',
-  liveSmoke: 'Smoke test en direct',
+  liveSmoke: 'Smoke test sur serveur réel',
   openapiCodegen: 'Sync OpenAPI & codegen',
-  explGroup: 'Explication',
+  explGroup: 'Explications',
   scope: 'Périmètre',
   problemDetails: 'Problem Details (RFC 9457)',
   nene2Boundary: 'Lien avec NENE2',
@@ -225,7 +225,7 @@ const frSide: SidebarLabels = {
 const zhNav: NavLabels = {
   tutorial: '教程',
   howto: '操作指南',
-  explanation: '说明',
+  explanation: '原理说明',
   reference: '参考',
   integrations: '集成',
 };
@@ -237,9 +237,9 @@ const zhSide: SidebarLabels = {
   howtoGroup: '操作指南',
   installNene2: '安装 NENE2',
   installPython: '安装 nene2-python',
-  liveSmoke: 'NENE2 实时冒烟',
+  liveSmoke: 'NENE2 真实服务器冒烟测试',
   openapiCodegen: 'OpenAPI 同步与 codegen',
-  explGroup: '说明',
+  explGroup: '原理说明',
   scope: '范围与使命',
   problemDetails: 'Problem Details (RFC 9457)',
   nene2Boundary: '与 NENE2 的关系',
@@ -248,7 +248,7 @@ const zhSide: SidebarLabels = {
   configuration: '配置',
   errors: '错误与校验',
   intGroup: '集成',
-  ecosystem: '生态地图',
+  ecosystem: '生态系统地图',
 };
 
 const ptNav: NavLabels = {
@@ -283,7 +283,7 @@ const ptSide: SidebarLabels = {
 const deNav: NavLabels = {
   tutorial: 'Tutorial',
   howto: 'Anleitungen',
-  explanation: 'Erklärung',
+  explanation: 'Erläuterungen',
   reference: 'Referenz',
   integrations: 'Integrationen',
 };
@@ -291,18 +291,18 @@ const deNav: NavLabels = {
 const deSide: SidebarLabels = {
   tutorialGroup: 'Tutorial',
   gettingStarted: 'Erste Schritte',
-  blankSlate: 'Einstieg ohne Vorwissen',
+  blankSlate: 'Einstieg ohne Vorkenntnisse',
   howtoGroup: 'Anleitungen',
   installNene2: 'NENE2 installieren',
   installPython: 'nene2-python installieren',
-  liveSmoke: 'Live-Smoke gegen NENE2',
+  liveSmoke: 'Live-Smoke-Tests gegen NENE2',
   openapiCodegen: 'OpenAPI-Sync & Codegen',
-  explGroup: 'Erklärung',
+  explGroup: 'Erläuterungen',
   scope: 'Umfang',
   problemDetails: 'Problem Details (RFC 9457)',
   nene2Boundary: 'Bezug zu NENE2',
   refGroup: 'Referenz',
-  clientApi: 'createNene2Client API',
+  clientApi: 'createNene2Client-API',
   configuration: 'Konfiguration',
   errors: 'Fehler & Validierung',
   intGroup: 'Integrationen',
@@ -378,7 +378,7 @@ export default defineConfig({
     },
 
     zh: {
-      label: '中文',
+      label: '简体中文',
       lang: 'zh-Hans',
       themeConfig: {
         nav: nav(zhNav, '/zh'),

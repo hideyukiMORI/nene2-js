@@ -1,6 +1,6 @@
 # Problem Details (RFC 9457)
 
-Les API NENE2 renvoient des erreurs structurées au format `application/problem+json`. Le client et les helpers autonomes les analysent et en affinent le type en toute sécurité.
+Les API NENE2 retournent des erreurs structurées au format `application/problem+json`. Le client et les helpers autonomes les analysent et en affinent le type en toute sécurité.
 
 ## Analyser une Response
 

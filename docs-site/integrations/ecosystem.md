@@ -27,4 +27,4 @@
 
 ## Contributor docs
 
-Issue workflow, ADRs, and field-trial reports live in the Git repository under `docs/` (not all pages are mirrored on this site).
+Issue workflow, ADRs, and Field Trial reports live in the Git repository under `docs/` (not all pages are mirrored on this site).

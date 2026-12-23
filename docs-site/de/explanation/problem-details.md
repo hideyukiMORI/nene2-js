@@ -2,7 +2,7 @@
 
 NENE2-APIs liefern strukturierte Fehler als `application/problem+json`. Der Client und die eigenständigen Hilfsfunktionen parsen sie und grenzen ihre Typen sicher ein.
 
-## Aus einer Response parsen
+## Aus einer Antwort parsen
 
 ```ts
 import {
@@ -34,4 +34,4 @@ try {
 }
 ```
 
-Dank der Type-Guards müssen Sie beliebigem JSON aus dem Netzwerk nicht vertrauen – das ist wichtig für Sicherheitsprüfungen und eine stabile Developer Experience.
+Dank der Type-Guards müssen Sie beliebigem JSON aus dem Netzwerk nicht vertrauen – das ist wichtig für Sicherheitsprüfungen und eine stabile Developer-Experience.

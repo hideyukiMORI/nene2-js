@@ -7,13 +7,13 @@
 | `status`    | HTTP ステータス（`0` = ネットワークエラー / 中断 / タイムアウト）       |
 | `url`       | リクエスト URL                                                          |
 | `problem`   | パース済み Problem Details（レスポンスボディが Problem Details の場合） |
-| `rateLimit` | `Retry-After` / `X-RateLimit-*`（ヘッダがある場合）                     |
+| `rateLimit` | `Retry-After` / `X-RateLimit-*`（ヘッダーがある場合）                     |
 
 `isNene2ClientError(error)` は型ガードです。DNS エラーや接続エラーも含め、クライアントで起きる **すべて** の失敗の判定に使います。
 
-### レートリミット時のバックオフ（429）
+### レート制限時のバックオフ（429）
 
-サーバがレートリミットのヘッダを送信した場合、その値は `error.rateLimit` に入ります:
+サーバーがレート制限のヘッダーを送信した場合、その値は `error.rateLimit` に入ります:
 
 ```ts
 catch (error) {

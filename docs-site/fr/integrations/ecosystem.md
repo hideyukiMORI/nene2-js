@@ -27,4 +27,4 @@
 
 ## Documentation pour les contributeurs
 
-Le workflow des Issues, les ADR et les rapports d'essais sur le terrain se trouvent dans le dépôt Git, sous `docs/` (toutes les pages ne sont pas reprises sur ce site).
+Le workflow des Issues, les ADR et les rapports de Field Trials se trouvent dans le dépôt Git, sous `docs/` (toutes les pages ne sont pas reprises sur ce site).
