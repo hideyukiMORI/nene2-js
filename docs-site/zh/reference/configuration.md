@@ -15,7 +15,7 @@
 
 | 变量                     | 用途                                          |
 | ------------------------ | --------------------------------------------- |
-| `NENE2_JS_API_BASE_URL`  | 用于实时冒烟测试和本地开发的基础 URL          |
+| `NENE2_JS_API_BASE_URL`  | 用于真实服务器冒烟测试和本地开发的基础 URL    |
 | `NENE2_JS_OPENAPI_PATH`  | 覆盖 `contracts:sync` 使用的 OpenAPI 文件路径 |
 | `NENE2_MACHINE_API_KEY`  | 机器路由的 API 密钥（见 NENE2 文档）          |
 | `NENE2_LOCAL_JWT_SECRET` | 用于签发开发令牌的 JWT 密钥；必须与服务器一致 |

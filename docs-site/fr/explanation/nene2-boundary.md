@@ -6,7 +6,7 @@
 | ---------------- | -------------------------------------------------------- |
 | **NENE2**        | Runtime PHP, rédaction du contrat OpenAPI, catalogue MCP |
 | **nene2-js**     | SDK TypeScript destiné aux applications consommatrices   |
-| **nene2-python** | Portage de parité en Python                              |
+| **nene2-python** | Portage Python à parité fonctionnelle                    |
 | **nene-mcp**     | MCP stdio en PHP (distinct de ce client)                 |
 
 ## Flux du contrat

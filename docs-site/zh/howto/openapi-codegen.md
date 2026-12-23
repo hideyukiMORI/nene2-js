@@ -14,7 +14,7 @@
 ```bash
 npm run contracts:sync      # 更新 pin + contracts/openapi.yaml
 npm run codegen             # src/generated/openapi.ts（类型）
-npm run codegen:check       # 类型 drift 检查（含于 npm run check）
+npm run codegen:check       # 类型偏离检查（含于 npm run check）
 npm run codegen:guards      # src/generated/guards.ts（校验器）
 npm run codegen:guards:check
 ```

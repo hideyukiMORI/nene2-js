@@ -22,8 +22,8 @@
 - [nene2-js](https://github.com/hideyukiMORI/nene2-js) – TypeScript-Client (Sie sind hier)
 - [NENE2](https://github.com/hideyukiMORI/NENE2) – Vertragsquelle + PHP-Runtime
 - [nene-mcp](https://github.com/hideyukiMORI/nene-mcp) – MCP-stdio-Server
-- [nene2-python](https://github.com/hideyukiMORI/nene2-python) – Python-Paritätsport
-- [nene2-node](https://github.com/hideyukiMORI/nene2-node) – Node-Framework-Port
+- [nene2-python](https://github.com/hideyukiMORI/nene2-python) – Funktionsgleiche Python-Portierung
+- [nene2-node](https://github.com/hideyukiMORI/nene2-node) – Node-Portierung des Frameworks
 
 ## Dokumentation für Mitwirkende
 

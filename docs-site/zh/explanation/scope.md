@@ -7,7 +7,7 @@
 | 领域            | 示例                                          |
 | --------------- | --------------------------------------------- |
 | HTTP 客户端     | `createNene2Client`、认证请求头、`fetch` 注入 |
-| OpenAPI 对齐    | 固定的契约、codegen、drift 检查               |
+| OpenAPI 对齐    | 固定的契约、codegen、偏离检查                 |
 | Problem Details | RFC 9457 解析与校验辅助函数                   |
 | npm 包          | `@hideyukimori/nene2-client`                  |
 

@@ -19,7 +19,7 @@ hero:
 features:
   - icon: 📦
     title: npm 发布
-    details: '@hideyukimori/nene2-client — 严格 TypeScript、ESM、npm provenance。每个 semver 对应 GitHub Release。'
+    details: '@hideyukimori/nene2-client — 严格 TypeScript、ESM、npm provenance。每个 semver 版本都有对应的 GitHub Release。'
 
   - icon: 📄
     title: OpenAPI 优先
